@@ -374,6 +374,9 @@ export default function AdminPage() {
   const [period, setPeriod]             = useState('MENSUAL')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [theme, setTheme]               = useState(loadTheme)
+  const [demoOpen, setDemoOpen] = useState(false)
+  const [demoName, setDemoName] = useState('')
+  const [creatingDemo, setCreatingDemo] = useState(false)
 
   const handleThemeChange = (id) => {
     const t = ADMIN_THEMES.find(t => t.id === id) ?? ADMIN_THEMES[0]
@@ -433,6 +436,28 @@ export default function AdminPage() {
     toast.success('Nota privada guardada')
   }
 
+  const createDemo = async (event) => {
+    event.preventDefault()
+    const name = demoName.trim()
+    if (!name || creatingDemo || !user?.id) return
+    setCreatingDemo(true)
+    try {
+      const base = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'restaurante'
+      const slug = 'demo-' + base + '-' + Date.now().toString(36)
+      const { data, error } = await supabase.from('restaurants')
+        .insert({ owner_id: user.id, name, slug, description: '' }).select('id').single()
+      if (error) throw error
+      const { error: planError } = await supabase.rpc('admin_set_restaurant_plan', { p_restaurant_id: data.id, p_plan: 'pro' })
+      if (planError) toast.error('Demo creada, pero no se pudo activar el modo Pro')
+      else toast.success('Demo creada')
+      setDemoOpen(false)
+      setDemoName('')
+      navigate('/dashboard?restaurant=' + encodeURIComponent(data.id))
+    } catch (error) {
+      toast.error(error.message || 'No se pudo crear la demo')
+    } finally { setCreatingDemo(false) }
+  }
+
   const handleSignOut = async () => { await signOut(); navigate('/login') }
 
   const handleNavigation = (section) => {
@@ -452,7 +477,7 @@ export default function AdminPage() {
   const freeCount    = restaurants.filter(r => (r.plan || 'free') === 'free').length
   const proCount     = restaurants.filter(r => r.plan === 'pro').length
   const activeCount  = restaurants.filter(r => r.active).length
-  const paidCount    = proCount
+  const paidCount    = restaurants.filter(r => r.plan === 'pro' && !r.slug?.startsWith('demo-')).length
   const today        = new Date()
   const thisMonthCount = restaurants.filter(r => {
     const d = new Date(r.created_at)
@@ -513,8 +538,8 @@ export default function AdminPage() {
     },
     {
       label: 'Ingreso mensual',
-      value: `${proCount * 19} €`,
-      sub: `${proCount} cuentas Pro · 19 €/mes`,
+      value: `${paidCount * 19} €`,
+      sub: `${paidCount} cuentas Pro · 19 €/mes`,
       icon: TrendingUp,
       iconBg: '#dcfce7',
       iconColor: '#15803d',
@@ -824,7 +849,7 @@ export default function AdminPage() {
                 <div style={{ paddingTop: 12, marginTop: 4, borderTop: `1px solid ${CREAM_DARK}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ fontSize: 11, color: CHARCOAL_L }}>Ingreso estimado</span>
                   <span style={{ fontSize: 14, fontWeight: 700, color: theme.accent, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                    {proCount * 19}€/mes
+                    {paidCount * 19}€/mes
                   </span>
                 </div>
               </div>
@@ -841,6 +866,7 @@ export default function AdminPage() {
                 </p>
               </div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button type="button" onClick={() => setDemoOpen(open => !open)} style={{ background: theme.accent, color: '#fff', border: 0, borderRadius: 10, padding: '9px 14px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>+ Crear demo</button>
                 <div style={{ display: 'flex', gap: 4, background: CREAM_DARK, borderRadius: 12, padding: 4 }}>
                   {['all', 'free', 'pro'].map(f => (
                     <button
@@ -870,6 +896,15 @@ export default function AdminPage() {
                 </select>
               </div>
             </div>
+
+            {demoOpen && <form onSubmit={createDemo} style={{ padding: '16px 24px', background: CREAM, borderBottom: '1px solid ' + CREAM_DARK }}>
+              <label htmlFor="demo-name" style={{ ...labelStyle, display: 'block', marginBottom: 8 }}>Nombre del restaurante demo</label>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <input id="demo-name" value={demoName} onChange={e => setDemoName(e.target.value)} required maxLength={100} placeholder="Ej. Rich Chicken" style={{ flex: '1 1 200px', padding: '10px 12px', borderRadius: 10, border: '1px solid ' + CREAM_DARK }} />
+                <button type="submit" disabled={creatingDemo || !demoName.trim()} style={{ padding: '10px 15px', borderRadius: 10, border: 0, background: theme.accent, color: '#fff', fontWeight: 700 }}>{creatingDemo ? 'Creando…' : 'Crear y editar'}</button>
+              </div>
+              <p style={{ fontSize: 12, color: CHARCOAL_L, margin: '8px 0 0' }}>Se creará una carta independiente bajo tu cuenta de administración.</p>
+            </form>}
 
             {/* Body */}
             {loading ? (
@@ -935,7 +970,7 @@ export default function AdminPage() {
                               >
                                 {(r.name || '?')[0].toUpperCase()}
                               </div>
-                              <span style={{ fontSize: 13, fontWeight: 700, color: CHARCOAL, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140 }}>{r.name}</span>
+                              <span style={{ fontSize: 13, fontWeight: 700, color: CHARCOAL, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140 }}>{r.name}</span>{r.slug?.startsWith('demo-') && <span style={{ fontSize: 10, fontWeight: 700, color: theme.accent, whiteSpace: 'nowrap' }}>DEMO</span>}
                             </div>
                           </td>
 
@@ -1008,6 +1043,7 @@ export default function AdminPage() {
                           {/* Acciones */}
                           <td style={{ padding: '14px 20px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                              {r.owner_id === user?.id && r.slug?.startsWith('demo-') && <button type="button" onClick={() => navigate('/dashboard?restaurant=' + encodeURIComponent(r.id))} style={{ padding: '7px 8px', borderRadius: 8, border: '1px solid ' + CREAM_DARK, background: CREAM_LIGHT, color: theme.accent, fontSize: 10, fontWeight: 700, cursor: 'pointer' }}>Editar demo</button>}
                               <a href={`/carta/${r.slug}`} target="_blank" rel="noopener noreferrer" title={`Ver carta de ${r.name}`} style={{ minHeight: 30, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '0 9px', borderRadius: 8, color: theme.accent, background: `${theme.accent}12`, fontSize: 10, fontWeight: 700, textDecoration: 'none', whiteSpace: 'nowrap' }}><Eye size={14} />Ver carta</a>
                               <button type="button" title="Copiar enlace" onClick={async () => { try { await navigator.clipboard.writeText(`${window.location.origin}/carta/${r.slug}`); toast.success('Enlace copiado') } catch { toast.error('No se ha podido copiar el enlace') } }} style={{ padding: '7px 8px', borderRadius: 8, border: `1px solid ${CREAM_DARK}`, background: CREAM_LIGHT, color: CHARCOAL, fontSize: 10, fontWeight: 700, cursor: 'pointer' }}>Copiar</button>
                               <button type="button" aria-expanded={notesOpen === r.id} onClick={() => openNotes(r)} style={{ padding: '7px 8px', borderRadius: 8, border: `1px solid ${notesOpen === r.id ? theme.accent : CREAM_DARK}`, background: notesOpen === r.id ? `${theme.accent}12` : CREAM_LIGHT, color: notesOpen === r.id ? theme.accent : CHARCOAL, fontSize: 10, fontWeight: 700, cursor: 'pointer' }}>Notas</button>

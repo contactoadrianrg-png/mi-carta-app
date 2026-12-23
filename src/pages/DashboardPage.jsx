@@ -324,22 +324,27 @@ export default function DashboardPage() {
   const setShowCustomize = open => open ? openScreen({ dialog: 'customize' }) : backScreen({ dialog: null })
   const [loadError, setLoadError] = useState(false)
   const [retry, setRetry] = useState(0)
+  const selectedRestaurant = new URLSearchParams(window.location.search).get('restaurant')
 
   useEffect(() => {
     if (!user) return
     let alive = true
     setLoading(true)
     setLoadError(false)
-    Promise.resolve().then(() => supabase.from('restaurants').select('*').eq('owner_id', user.id).maybeSingle())
-      .then(({ data, error }) => {
-        if (!alive) return
-        if (error) throw error
-        setRestaurant(data)
-      })
+    Promise.resolve().then(async () => {
+      let query = supabase.from('restaurants').select('*').eq('owner_id', user.id)
+      if (selectedRestaurant) return query.eq('id', selectedRestaurant).maybeSingle()
+      return query.not('slug', 'like', 'demo-%').order('created_at', { ascending: true }).limit(1).maybeSingle()
+    }).then(({ data, error }) => {
+      if (!alive) return
+      if (error) throw error
+      if (selectedRestaurant && !data) throw new Error('Restaurante no encontrado')
+      setRestaurant(data)
+    })
       .catch(() => { if (alive) setLoadError(true) })
       .finally(() => { if (alive) setLoading(false) })
     return () => { alive = false }
-  }, [user?.id, retry])
+  }, [user?.id, retry, selectedRestaurant])
 
   useEffect(() => {
     if (!restaurant || activeTab !== 'home') return
