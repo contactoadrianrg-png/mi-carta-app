@@ -1,14 +1,8 @@
 import { readFile } from 'node:fs/promises'
+import { shareImage } from '../server/restaurant-share.js'
 // Public restaurant link metadata and the normal Vite application shell.
 // Only public restaurant fields are requested using the same anonymous key as the SPA.
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
-
-function safeImage(value) {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null
-  } catch { return null }
-}
 
 function publicOrigin(req) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim()
@@ -21,7 +15,7 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
   const name = restaurant?.name?.trim() || 'Messa'
   const title = section === 'menu' ? name + ' · Carta digital' : name
   const description = restaurant?.description?.trim() || (restaurant ? 'Consulta la carta digital de ' + name + ' y descubre sus platos.' : 'Cartas digitales para restaurantes.')
-  const image = [restaurant?.welcome_image_url, restaurant?.banner_url, restaurant?.logo_url].map(safeImage).find(Boolean) || origin + '/messa-icon-180-v2.png'
+  const { url: image, landscape } = shareImage({ restaurant, origin })
   const meta = (property, value) => '<meta property="' + property + '" content="' + escapeHtml(value) + '" />'
   const nameMeta = (name, value) => '<meta name="' + name + '" content="' + escapeHtml(value) + '" />'
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
@@ -30,6 +24,8 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
     nameMeta('description', description) + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
+    meta('og:image:secure_url', image) +
+    (landscape ? meta('og:image:type', 'image/jpeg') + meta('og:image:width', '1200') + meta('og:image:height', '630') : '') +
     meta('og:image:alt', name) + meta('og:url', canonical) +
     nameMeta('twitter:card', 'summary_large_image') + nameMeta('twitter:title', title) +
     nameMeta('twitter:description', description) + nameMeta('twitter:image', image) +
@@ -81,7 +77,7 @@ export default async function handler(req, res) {
   try {
     if (!supabaseUrl || !key) throw new Error('Public Supabase configuration missing')
     const url = new URL('/rest/v1/restaurants', supabaseUrl)
-    url.searchParams.set('select', 'name,description,welcome_image_url,banner_url,logo_url,active')
+    url.searchParams.set('select', 'slug,name,description,welcome_image_url,banner_url,logo_url,active')
     url.searchParams.set('slug', 'eq.' + slug)
     url.searchParams.set('limit', '1')
     const response = await fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(5000) })
