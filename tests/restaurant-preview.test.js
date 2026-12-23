@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { previewHtml } from '../api/restaurant-preview.js'
+import { previewHtml, renderAppHtml } from '../api/restaurant-preview.js'
 const origin = 'https://messa.example'
 const canonical = origin + '/carta/demo-rich-chicken/menu'
 test('uses the specific restaurant cover and name rather than the Messa logo', () => {
@@ -14,4 +14,13 @@ test('escapes restaurant text and rejects unsafe preview image URLs', () => {
   assert.match(html, /&lt;script&gt; &amp; &quot;test&quot;/)
   assert.match(html, /messa-icon-180-v2.png/)
   assert.doesNotMatch(html, /javascript:alert/)
+})
+
+test('adds restaurant metadata to the real Vite HTML without removing the app', () => {
+  const shell = '<html><head><title>Messa</title><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div></body></html>'
+  const html = renderAppHtml(shell, { restaurant: { name: 'Rich Chicken' }, canonical, origin })
+  assert.match(html, /<title>Rich Chicken<\/title>/)
+  assert.match(html, /src="\/assets\/app.js"/)
+  assert.match(html, /id="root"/)
+  assert.doesNotMatch(html, /<title>Messa<\/title>/)
 })

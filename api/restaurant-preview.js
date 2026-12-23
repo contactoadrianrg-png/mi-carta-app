@@ -1,4 +1,5 @@
-// Public restaurant link previews for social/share crawlers.
+import { readFile } from 'node:fs/promises'
+// Public restaurant link metadata and the normal Vite application shell.
 // Only public restaurant fields are requested using the same anonymous key as the SPA.
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
 
@@ -36,6 +37,35 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
     '</p><a href="' + escapeHtml(canonical) + '">Ver carta digital</a></main></body></html>'
 }
 
+// Read the actual Vite build HTML, preserving the compiled asset paths.
+let appShellPromise
+async function getAppShell() {
+  if (!appShellPromise) appShellPromise = (async () => {
+    try {
+      const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+      if (html.includes('id="root"')) return html
+    } catch { /* The output may be served as a separate static asset on Vercel. */ }
+    const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'mi-carta-app-omega.vercel.app'
+    const response = await fetch('https://' + host + '/index.html', { signal: AbortSignal.timeout(5000) })
+    if (!response.ok) throw new Error('Static app HTML unavailable')
+    const html = await response.text()
+    if (!html.includes('id="root"')) throw new Error('Invalid app HTML')
+    return html
+  })().catch(error => { appShellPromise = undefined; throw error })
+  return appShellPromise
+}
+
+export function renderAppHtml(shell, data) {
+  const previewHead = previewHtml(data).split('<head>')[1].split('</head>')[0]
+    .replace(/<meta charset="UTF-8" \/>/, '')
+    .replace(/<meta name="viewport"[^>]*>/, '')
+  const clean = shell
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta\b[^>]*(?:property=["']og:[^"']+["']|name=["'](?:twitter:[^"']+|description)["'])[^>]*>/gi, '')
+    .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
+  return clean.replace(/<\/head>/i, () => previewHead + '\n</head>')
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end()
   const slug = typeof req.query.slug === 'string' ? req.query.slug : ''
@@ -45,6 +75,7 @@ export default async function handler(req, res) {
   const canonical = origin + '/carta/' + encodeURIComponent(slug) + (section ? '/' + encodeURIComponent(section) : '')
   const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim()
   const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\x20-\x7E]/g, '').trim()
+  const shellResult = getAppShell().catch(() => null)
   let restaurant = null
   let status = 200
   try {
@@ -64,7 +95,15 @@ export default async function handler(req, res) {
     status = 503
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
-  res.setHeader('Cache-Control', 'no-store')
-  res.setHeader('Vary', 'User-Agent')
-  return res.status(status).send(previewHtml({ restaurant, canonical, origin, section }))
+  const shell = await shellResult
+  const data = { restaurant, canonical, origin, section }
+  if (!shell) {
+    // Fail open to the original static SPA rather than interrupt the restaurant page.
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('Location', canonical + '?messa_app=1')
+    return res.status(302).end()
+  }
+  res.setHeader('Cache-Control', restaurant ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=120' : 'no-store')
+  // Serve the genuine SPA to all visitors, including social preview fetchers.
+  return res.status(status === 404 ? 404 : 200).send(renderAppHtml(shell, data))
 }

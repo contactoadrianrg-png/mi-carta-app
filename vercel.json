@@ -4,29 +4,34 @@
   "rewrites": [
     {
       "source": "/carta/:slug",
-      "has": [
+      "destination": "/api/restaurant-preview?slug=:slug",
+      "missing": [
         {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|[Tt]witterbot|[Ll]inked[Ii]n[Bb]ot|TelegramBot|Discordbot|Slackbot|Pinterestbot|Applebot|SkypeUriPreview|Meta-ExternalAgent|meta-externalagent|Google-InspectionTool).*"
+          "type": "query",
+          "key": "messa_app",
+          "value": "1"
         }
-      ],
-      "destination": "/api/restaurant-preview?slug=:slug"
+      ]
     },
     {
       "source": "/carta/:slug/:section",
-      "has": [
+      "destination": "/api/restaurant-preview?slug=:slug&section=:section",
+      "missing": [
         {
-          "type": "header",
-          "key": "user-agent",
-          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|[Tt]witterbot|[Ll]inked[Ii]n[Bb]ot|TelegramBot|Discordbot|Slackbot|Pinterestbot|Applebot|SkypeUriPreview|Meta-ExternalAgent|meta-externalagent|Google-InspectionTool).*"
+          "type": "query",
+          "key": "messa_app",
+          "value": "1"
         }
-      ],
-      "destination": "/api/restaurant-preview?slug=:slug&section=:section"
+      ]
     },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/restaurant-preview.js": {
+      "includeFiles": "dist/index.html"
+    }
+  }
 }
