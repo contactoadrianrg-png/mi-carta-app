@@ -11,7 +11,7 @@ function safeImage(value) {
 
 function publicOrigin(req) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim()
-  if (/^[a-z0-9.-]+(?::\\d+)?$/i.test(host)) return 'https://' + host
+  if (/^[a-z0-9.-]+(?::\d+)?$/i.test(host)) return 'https://' + host
   const fallback = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'mi-carta-app-omega.vercel.app'
   return 'https://' + fallback
 }
@@ -44,7 +44,7 @@ export default async function handler(req, res) {
   const origin = publicOrigin(req)
   const canonical = origin + '/carta/' + encodeURIComponent(slug) + (section ? '/' + encodeURIComponent(section) : '')
   const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim()
-  const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\\x20-\\x7E]/g, '').trim()
+  const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\x20-\x7E]/g, '').trim()
   let restaurant = null
   let status = 200
   try {
@@ -54,11 +54,12 @@ export default async function handler(req, res) {
     url.searchParams.set('slug', 'eq.' + slug)
     url.searchParams.set('limit', '1')
     const response = await fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(5000) })
-    if (!response.ok) throw new Error('Restaurant lookup failed')
+    if (!response.ok) throw new Error('Restaurant lookup failed: ' + response.status)
     const [row] = await response.json()
     if (row && row.active !== false) restaurant = row
     else status = 404
-  } catch {
+  } catch (error) {
+    console.warn('Restaurant preview lookup:', error?.message || 'Unknown error')
     // Don't expose credentials, database errors, or private information in previews.
     status = 503
   }
