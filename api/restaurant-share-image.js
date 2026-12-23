@@ -2,8 +2,8 @@ import sharp from 'sharp'
 import { imageVersion, isPublicRestaurantImage, restaurantCover } from '../server/restaurant-share.js'
 
 const MAX_BYTES = 8 * 1024 * 1024
-const WIDTH = 1200
-const HEIGHT = 630
+const WIDTH = 1080
+const HEIGHT = 1080
 
 export async function landscapeJpeg(buffer) {
   const options = { limitInputPixels: 40_000_000, failOn: 'error' }

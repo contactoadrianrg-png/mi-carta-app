@@ -21,7 +21,7 @@ export function isPublicRestaurantImage(value, supabaseUrl = process.env.VITE_SU
 }
 
 export function imageVersion(url) {
-  return createHash('sha256').update(url).digest('hex').slice(0, 20)
+  return createHash('sha256').update(url + '|square1080').digest('hex').slice(0, 20)
 }
 
 export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_SUPABASE_URL }) {

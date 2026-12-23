@@ -25,7 +25,7 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
     meta('og:image:secure_url', image) +
-    (landscape ? meta('og:image:type', 'image/jpeg') + meta('og:image:width', '1200') + meta('og:image:height', '630') : '') +
+    (landscape ? meta('og:image:type', 'image/jpeg') + meta('og:image:width', '1080') + meta('og:image:height', '1080') : '') +
     meta('og:image:alt', name) + meta('og:url', canonical) +
     nameMeta('twitter:card', 'summary_large_image') + nameMeta('twitter:title', title) +
     nameMeta('twitter:description', description) + nameMeta('twitter:image', image) +
