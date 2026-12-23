@@ -2,6 +2,31 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/carta/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|[Tt]witterbot|[Ll]inked[Ii]n[Bb]ot|TelegramBot|Discordbot|Slackbot|Pinterestbot|Applebot|SkypeUriPreview|Meta-ExternalAgent|meta-externalagent|Google-InspectionTool).*"
+        }
+      ],
+      "destination": "/api/restaurant-preview?slug=:slug"
+    },
+    {
+      "source": "/carta/:slug/:section",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Ww]hats[Aa]pp|facebookexternalhit|Facebot|[Tt]witterbot|[Ll]inked[Ii]n[Bb]ot|TelegramBot|Discordbot|Slackbot|Pinterestbot|Applebot|SkypeUriPreview|Meta-ExternalAgent|meta-externalagent|Google-InspectionTool).*"
+        }
+      ],
+      "destination": "/api/restaurant-preview?slug=:slug&section=:section"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
