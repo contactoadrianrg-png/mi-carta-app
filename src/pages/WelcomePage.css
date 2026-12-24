@@ -1,4 +1,4 @@
-html,body{background:#0d0906}
+html,body{background:#fffdf9}
 .restaurant-entry{min-height:100vh;min-height:100svh;background:#f3f0eb;padding:48px 32px;display:grid;place-items:center;color:#28251f;font-family:inherit}
 .restaurant-entry *{box-sizing:border-box}
 .restaurant-entry-card{width:100%;max-width:1120px;min-height:650px;display:grid;grid-template-columns:1.08fr 1fr;background:#fffdf9;border-radius:28px;overflow:hidden;box-shadow:0 24px 90px #30241713}
