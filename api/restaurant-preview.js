@@ -21,7 +21,7 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
     '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
     '<title>' + escapeHtml(title) + '</title>' +
-    nameMeta('description', description) + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
+    nameMeta('description', description) + nameMeta('theme-color', '#0d0906') + nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
     meta('og:image:secure_url', image) +
@@ -57,7 +57,7 @@ export function renderAppHtml(shell, data) {
     .replace(/<meta name="viewport"[^>]*>/, '')
   const clean = shell
     .replace(/<title>[\s\S]*?<\/title>/i, '')
-    .replace(/<meta\b[^>]*(?:property=["']og:[^"']+["']|name=["'](?:twitter:[^"']+|description)["'])[^>]*>/gi, '')
+    .replace(/<meta\b[^>]*(?:property=["']og:[^"']+["']|name=["'](?:twitter:[^"']+|description|theme-color|apple-mobile-web-app-status-bar-style)["'])[^>]*>/gi, '')
     .replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
   return clean.replace(/<\/head>/i, () => previewHead + '\n</head>')
 }
