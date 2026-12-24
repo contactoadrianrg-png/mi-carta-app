@@ -19,7 +19,7 @@ export function previewHtml({ restaurant, canonical, origin, section, themeColor
   const meta = (property, value) => '<meta property="' + property + '" content="' + escapeHtml(value) + '" />'
   const nameMeta = (name, value) => '<meta name="' + name + '" content="' + escapeHtml(value) + '" />'
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
-    '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />' +
     '<title>' + escapeHtml(title) + '</title>' +
     nameMeta('description', description) + nameMeta('theme-color', themeColor || '#0d0906') +   '<style>html,body{background:linear-gradient(180deg,' + (themeColor || '#0d0906') + ' 0 72svh,#fffdf9 72svh)}</style>' + nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
