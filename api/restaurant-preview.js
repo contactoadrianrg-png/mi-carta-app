@@ -11,7 +11,7 @@ function publicOrigin(req) {
   return 'https://' + fallback
 }
 
-export function previewHtml({ restaurant, canonical, origin, section }) {
+export function previewHtml({ restaurant, canonical, origin, section, themeColor }) {
   const name = restaurant?.name?.trim() || 'Messa'
   const title = section === 'menu' ? name + ' · Carta digital' : name
   const description = restaurant?.description?.trim() || (restaurant ? 'Consulta la carta digital de ' + name + ' y descubre sus platos.' : 'Cartas digitales para restaurantes.')
@@ -21,7 +21,7 @@ export function previewHtml({ restaurant, canonical, origin, section }) {
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
     '<meta name="viewport" content="width=device-width, initial-scale=1" />' +
     '<title>' + escapeHtml(title) + '</title>' +
-    nameMeta('description', description) + nameMeta('theme-color', '#0d0906') + nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
+    nameMeta('description', description) + nameMeta('theme-color', themeColor || '#0d0906') + '<style>html,body{background:' + (themeColor || '#0d0906') + '}</style>' + nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
     meta('og:image:secure_url', image) +
@@ -92,7 +92,20 @@ export default async function handler(req, res) {
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   const shell = await shellResult
-  const data = { restaurant, canonical, origin, section }
+  let themeColor
+  const cover = restaurant?.welcome_image_url || restaurant?.banner_url
+  if (cover) {
+    try {
+      const sharp = (await import('sharp')).default
+      const img = await fetch(cover, { signal: AbortSignal.timeout(4000) })
+      if (img.ok) {
+        const buf = Buffer.from(await img.arrayBuffer())
+        const { data: px } = await sharp(buf).extract({ left: 0, top: 0, width: (await sharp(buf).metadata()).width, height: 8 }).resize(1, 1).raw().toBuffer({ resolveWithObject: true })
+        themeColor = '#' + [px[0], px[1], px[2]].map(v => v.toString(16).padStart(2, '0')).join('')
+      }
+    } catch { /* keep default */ }
+  }
+  const data = { restaurant, canonical, origin, section, themeColor }
   if (!shell) {
     // Fail open to the original static SPA rather than interrupt the restaurant page.
     res.setHeader('Cache-Control', 'no-store')
