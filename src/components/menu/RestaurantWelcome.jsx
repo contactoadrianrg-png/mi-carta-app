@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CalendarDays, UtensilsCrossed } from 'lucide-react'
 import { getTheme } from '../../lib/themes'
@@ -16,6 +16,34 @@ export default function RestaurantWelcome({ restaurant }) {
   const coverImage = [restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) return
+    const previousColor = meta.content
+    let active = true
+    // Fall back to the restaurant's colour if the image cannot be sampled.
+    meta.content = coverImage ? '#25251f' : theme.primary
+    if (coverImage) {
+      const image = new Image()
+      image.crossOrigin = 'anonymous'
+      image.onload = () => {
+        if (!active) return
+        try {
+          const canvas = document.createElement('canvas')
+          canvas.width = 1
+          canvas.height = 1
+          const context = canvas.getContext('2d')
+          if (!context) return
+          context.drawImage(image, 0, 0, image.naturalWidth, Math.max(1, image.naturalHeight * 0.1), 0, 0, 1, 1)
+          const [red, green, blue] = context.getImageData(0, 0, 1, 1).data
+          meta.content = `rgb(${red}, ${green}, ${blue})`
+        } catch { /* Cross-origin images may not allow colour sampling. */ }
+      }
+      image.src = coverImage
+    }
+    return () => { active = false; meta.content = previousColor }
+  }, [coverImage, theme.primary])
 
   return <main className="restaurant-entry" style={{ '--entry-accent': accentOnWhite(theme.primary) }}>
     <article className="restaurant-entry-card">
