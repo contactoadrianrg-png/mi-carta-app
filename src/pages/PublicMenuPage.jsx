@@ -139,7 +139,8 @@ export default function PublicMenuPage() {
   }, [planDishes, categories, activeCategory, showFavorites, favorites])
 
   const slides = useMemo(() => {
-    if (isRichChickenDemo(restaurant)) return normalizeMenuSlides([{ id: 'rich-chicken-banner', image_url: RICH_CHICKEN_BANNER, title: restaurant.name }])
+    // Demo banner is a same-origin path; normalizeMenuSlides only accepts absolute URLs and would drop it.
+    if (isRichChickenDemo(restaurant)) return [{ id: 'rich-chicken-banner', image_url: RICH_CHICKEN_BANNER, title: restaurant.name }]
     const custom = !isFree ? normalizeMenuSlides(restaurant?.menu_slides) : []
     return custom.length ? custom : normalizeMenuSlides(restaurant?.banner_url ? [{ id: 'restaurant-banner', image_url: restaurant.banner_url, title: restaurant.name }] : [])
   }, [restaurant, isFree])
