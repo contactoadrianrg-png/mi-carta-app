@@ -461,9 +461,12 @@
   border:1px solid var(--menu-border);
 }
 .messa-banner-slide img {
+  display:block;
   width:100%;
+  max-width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
+  object-position:center;
 }
 .messa-banner-error {
   height:100%;
