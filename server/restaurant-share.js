@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto'
 
+export const RICH_CHICKEN_DEMO_SLUG = 'demo-rich-chicken-mxzvokmj'
+export const RICH_CHICKEN_SHARE_VERSION = 'flames-square-1080-v1'
+
 export function safeImage(value) {
   try {
     const url = new URL(value)
@@ -25,6 +28,14 @@ export function imageVersion(url) {
 }
 
 export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_SUPABASE_URL }) {
+  // Rich Chicken demo: always share the flames banner (safe zone complete),
+  // never an older database cover. Versioned URL busts WhatsApp/OG caches.
+  if (restaurant?.slug === RICH_CHICKEN_DEMO_SLUG) {
+    const url = new URL('/api/restaurant-share-image', origin)
+    url.searchParams.set('slug', restaurant.slug)
+    url.searchParams.set('v', RICH_CHICKEN_SHARE_VERSION)
+    return { url: url.href, landscape: true }
+  }
   const cover = restaurantCover(restaurant)
   if (cover && restaurant?.slug && isPublicRestaurantImage(cover, supabaseUrl)) {
     const url = new URL('/api/restaurant-share-image', origin)
