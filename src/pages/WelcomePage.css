@@ -36,8 +36,8 @@
 .restaurant-entry-platforms a:hover{background:color-mix(in srgb,var(--entry-accent) 11%,#fff);border-color:color-mix(in srgb,var(--entry-accent) 45%,#e4ddd2);box-shadow:0 8px 18px #30241710}
 .restaurant-entry-platforms a:active{background:#ece5da}
 .restaurant-entry-platforms a:focus-visible{outline:3px solid #28251f;outline-offset:4px}
-.restaurant-entry-footer{display:flex;align-items:center;justify-content:center;gap:16px;font:12px/1.5 var(--font-brand);color:#777167;padding-top:68px}
-.restaurant-entry-footer>span:empty{width:70px;height:1px;background:#e8e1d6}
+.restaurant-entry-footer{display:flex;align-items:center;justify-content:center;gap:14px;font:500 11.5px/1.5 var(--font-brand);letter-spacing:.01em;color:#8a8174;text-align:center;padding-top:38px}.restaurant-entry-footer strong{color:var(--entry-accent);font-weight:800}
+.restaurant-entry-footer>span:empty{flex:1;max-width:64px;height:1px;background:color-mix(in srgb,var(--entry-accent) 28%,#e8e1d6)}
 .restaurant-entry-state{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#fffdf9;text-align:center;color:#777467}
 .restaurant-entry-state h1{font-size:22px;color:#28251f;font-weight:700;margin:0}
 .restaurant-entry-state p{font-size:14px;margin:0}
