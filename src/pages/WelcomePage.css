@@ -17,11 +17,10 @@
 .restaurant-entry-content{padding:40px 36px 28px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:#ffffff}
 .restaurant-entry-actions{display:grid;gap:11px;margin-top:0}
 .restaurant-entry-action{min-height:62px;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;border:1px solid transparent}
-.restaurant-entry-action.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--entry-accent) 88%,#fff),var(--entry-accent));color:#fff;box-shadow:0 12px 26px color-mix(in srgb,var(--entry-accent) 28%,transparent)}
-.restaurant-entry-action.secondary{background:color-mix(in srgb,var(--entry-accent) 7%,#fff);border-color:color-mix(in srgb,var(--entry-accent) 30%,#fff);color:#28251f;box-shadow:0 6px 18px #30241708}
+.restaurant-entry-action.primary,.restaurant-entry-action.secondary{background:linear-gradient(135deg,color-mix(in srgb,var(--entry-accent) 88%,#fff),var(--entry-accent));color:#fff;box-shadow:0 12px 26px color-mix(in srgb,var(--entry-accent) 28%,transparent)}
 .restaurant-entry-action.unavailable{background:#f4f2ed;color:#6b655b;border-color:#ded8cd}
 .restaurant-entry-action-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;flex-shrink:0;background:#ffffff26;color:#fff}.restaurant-entry-action-icon svg{stroke-width:2.1}
-.restaurant-entry-action.secondary .restaurant-entry-action-icon{background:color-mix(in srgb,var(--entry-accent) 16%,#fff);color:var(--entry-accent)}.restaurant-entry-action.unavailable .restaurant-entry-action-icon{background:#e9e4da;color:#8a8174}.restaurant-entry-action.secondary>svg{color:var(--entry-accent)}
+.restaurant-entry-action.secondary .restaurant-entry-action-icon{background:#ffffff26;color:#fff}.restaurant-entry-action.unavailable .restaurant-entry-action-icon{background:#e9e4da;color:#8a8174}.restaurant-entry-action.secondary>svg{background:#ffffff26;color:#fff}
 .restaurant-entry-action>span:nth-child(2){min-width:0;flex:1}
 .restaurant-entry-action strong{display:block;flex:1;min-width:0;font:600 18px/1.25 var(--font-brand)}
 .restaurant-entry-action small{display:block;font-size:11.5px;line-height:1.5;margin-top:5px;color:#6f675c}.restaurant-entry-action.primary small{color:#ffffffe6}.restaurant-entry-action.unavailable small{color:#8a8174}
