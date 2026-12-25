@@ -64,3 +64,7 @@
 .restaurant-entry-wordmark.just-eat{font-size:21px}
 .restaurant-entry-wordmark.custom{font-size:18px}
 @media(max-width:767px){.restaurant-entry-description{font-size:12.5px}.restaurant-entry-delivery{margin-top:18px;padding-top:15px}.restaurant-entry-platforms{gap:10px}.restaurant-entry-platforms a{min-height:58px;padding:10px 13px}}
+
+/* Rich Chicken demo cover: keep logo and chicken centred, light shade so food stays visible. */
+.restaurant-entry-hero.rich-chicken-demo .restaurant-entry-photo{object-position:center 42%;transform:scale(1.22);transform-origin:center 42%}
+.restaurant-entry-hero.rich-chicken-demo .restaurant-entry-shade{background:linear-gradient(180deg,#16140f10 55%,#16140f59 100%)}
