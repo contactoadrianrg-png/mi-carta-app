@@ -40,7 +40,7 @@ export default function RestaurantWelcome({ restaurant }) {
             {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Pedir en ${label} (se abre en otra pestaña)`}>{label}</a>)}
           </nav>
         </section>}
-        {(restaurant.plan || 'free') === 'free' && <footer className="restaurant-entry-footer"><span /> <span>Messa</span> <span /></footer>}
+        <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
       </section>
     </article>
   </main>
