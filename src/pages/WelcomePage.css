@@ -18,15 +18,15 @@
 .restaurant-entry-actions{display:grid;gap:11px;margin-top:0}
 .restaurant-entry-action{min-height:62px;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;border:1px solid transparent}
 .restaurant-entry-action.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--entry-accent) 88%,#fff),var(--entry-accent));color:#fff;box-shadow:0 12px 26px color-mix(in srgb,var(--entry-accent) 28%,transparent)}
-.restaurant-entry-action.secondary{background:#fff;border-color:color-mix(in srgb,var(--entry-accent) 22%,#e4ddd2);color:#28251f;box-shadow:0 6px 18px #30241708}
+.restaurant-entry-action.secondary{background:color-mix(in srgb,var(--entry-accent) 7%,#fff);border-color:color-mix(in srgb,var(--entry-accent) 30%,#fff);color:#28251f;box-shadow:0 6px 18px #30241708}
 .restaurant-entry-action.unavailable{background:#f4f2ed;color:#6b655b;border-color:#ded8cd}
 .restaurant-entry-action-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;flex-shrink:0;background:#ffffff26;color:#fff}.restaurant-entry-action-icon svg{stroke-width:2.1}
-.restaurant-entry-action.secondary .restaurant-entry-action-icon{background:color-mix(in srgb,var(--entry-accent) 12%,#fff);color:var(--entry-accent)}.restaurant-entry-action.unavailable .restaurant-entry-action-icon{background:#e9e4da;color:#8a8174}.restaurant-entry-action.secondary>svg{color:var(--entry-accent)}
+.restaurant-entry-action.secondary .restaurant-entry-action-icon{background:color-mix(in srgb,var(--entry-accent) 16%,#fff);color:var(--entry-accent)}.restaurant-entry-action.unavailable .restaurant-entry-action-icon{background:#e9e4da;color:#8a8174}.restaurant-entry-action.secondary>svg{color:var(--entry-accent)}
 .restaurant-entry-action>span:nth-child(2){min-width:0;flex:1}
 .restaurant-entry-action strong{display:block;flex:1;min-width:0;font:600 18px/1.25 var(--font-brand)}
 .restaurant-entry-action small{display:block;font-size:11.5px;line-height:1.5;margin-top:5px;color:#6f675c}.restaurant-entry-action.primary small{color:#ffffffe6}.restaurant-entry-action.unavailable small{color:#8a8174}
-.restaurant-entry-action>svg{flex-shrink:0;width:34px;height:34px;padding:7px;border-radius:50%;background:color-mix(in srgb,var(--entry-accent) 10%,#fff);stroke-width:2.1}.restaurant-entry-action.primary>svg{background:#ffffff26;color:#fff}
-.restaurant-entry-action:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--entry-accent) 42%,#e4ddd2);box-shadow:0 14px 28px #30241714}
+.restaurant-entry-action>svg{flex-shrink:0;width:34px;height:34px;padding:7px;border-radius:50%;background:color-mix(in srgb,var(--entry-accent) 14%,#fff);stroke-width:2.1}.restaurant-entry-action.primary>svg{background:#ffffff26;color:#fff}
+.restaurant-entry-action:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--entry-accent) 55%,#fff);box-shadow:0 14px 28px #30241714}
 .restaurant-entry-action:focus-visible{outline:3px solid var(--entry-accent);outline-offset:4px}
 /* Large, text-only ordering buttons remain easy to read and tap on mobile. */
 .restaurant-entry-delivery{border-top:1px solid #e8e8e4;margin-top:22px;padding-top:18px}
@@ -37,7 +37,7 @@
 .restaurant-entry-platforms a.glovo{background:#ffc244;color:#003a2b}
 .restaurant-entry-platforms a.uber-eats{background:#000;color:#fff}
 .restaurant-entry-platforms a.just-eat{background:#f36805;color:#fff}
-.restaurant-entry-platforms a.custom{background:#fff;border-color:color-mix(in srgb,var(--entry-accent) 22%,#e4ddd2);color:#28251f}
+.restaurant-entry-platforms a.custom{background:color-mix(in srgb,var(--entry-accent) 7%,#fff);border-color:color-mix(in srgb,var(--entry-accent) 30%,#fff);color:#28251f}
 .restaurant-entry-platforms a:hover{transform:translateY(-2px);filter:brightness(1.03);box-shadow:0 14px 28px #30241714}
 .restaurant-entry-platforms a:active{transform:translateY(0);filter:brightness(.97)}
 .restaurant-entry-platforms a:focus-visible{outline:3px solid #28251f;outline-offset:4px}

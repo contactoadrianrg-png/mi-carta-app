@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays, MapPin, MessageCircle, UtensilsCrossed } fr
 import { getTheme } from '../../lib/themes'
 import { accentOnWhite } from '../../lib/menuContrast'
 import { getDeliveryLinks } from '../../lib/deliveryLinks'
-import { RICH_CHICKEN_COVER, isRichChickenDemo } from '../../lib/richChickenDemo'
+import { RICH_CHICKEN_ACCENT, RICH_CHICKEN_COVER, isRichChickenDemo } from '../../lib/richChickenDemo'
 
 function reservationLink(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null }
@@ -33,12 +33,14 @@ function DeliveryWordmark({ platformKey, label }) {
 export default function RestaurantWelcome({ restaurant }) {
   const [failedImages, setFailedImages] = useState([])
   const theme = getTheme(restaurant.color_theme)
+  // Una sola familia de color: la identidad del restaurante manda en sus botones.
+  const accent = isRichChickenDemo(restaurant) ? RICH_CHICKEN_ACCENT : theme.primary
   const coverImage = [isRichChickenDemo(restaurant) ? RICH_CHICKEN_COVER : null, restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
   const status = openingStatus(restaurant)
 
-  return <main className="restaurant-entry" style={{ '--entry-accent': accentOnWhite(theme.primary) }}>
+  return <main className="restaurant-entry" style={{ '--entry-accent': accentOnWhite(accent) }}>
     <article className="restaurant-entry-card">
       <section className={`restaurant-entry-hero ${!coverImage ? 'without-image' : ''} ${isRichChickenDemo(restaurant) ? 'rich-chicken-demo' : ''}`} aria-label={restaurant.name}>
         {coverImage && <img className="restaurant-entry-photo" src={coverImage} alt="" onError={() => setFailedImages(previous => [...previous, coverImage])} />}

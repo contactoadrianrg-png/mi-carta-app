@@ -1,5 +1,24 @@
 export const THEMES = [
   {
+    // Sin color propio: neutro oscuro elegante, nunca el naranja de Messa.
+    id: 'neutral',
+    name: 'Neutro oscuro',
+    primary: '#26221f',
+    accent: '#26221f',
+    bg: '#f7f5f2',
+    bgTint: '#f7f5f2',
+    swatches: ['#26221f', '#f7f5f2'],
+  },
+  {
+    id: 'red',
+    name: 'Rojo',
+    primary: '#cf102d',
+    accent: '#cf102d',
+    bg: '#fdf3f4',
+    bgTint: '#fdf3f4',
+    swatches: ['#cf102d', '#fdf3f4'],
+  },
+  {
     id: 'orange',
     name: 'Naranja',
     primary: '#FF6B35',
@@ -29,6 +48,9 @@ export const THEMES = [
 ]
 
 export function getTheme(colorTheme) {
+  // 'orange' era el valor por defecto en la base de datos, no una elección
+  // del restaurante: se trata como «sin color propio» y cae en neutro oscuro.
+  if (!colorTheme || colorTheme === 'orange') return THEMES[0]
   return THEMES.find(t => t.id === colorTheme) ?? THEMES[0]
 }
 
@@ -36,7 +58,7 @@ export function getTheme(colorTheme) {
 const VISUAL_THEMES = {
   default: {
     '--color-bg':          '#ffffff',
-    '--color-accent':      '#FF6B35',
+    '--color-accent':      '#26221f',
     '--color-text':        '#1a1a1a',
     '--color-card-bg':     '#f9f9f9',
     '--color-card-border': '#e5e7eb',

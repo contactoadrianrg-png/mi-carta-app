@@ -1,5 +1,5 @@
 function rgb(color) {
-  return /^#[\da-f]{6}$/i.test(color ?? '') ? [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16)) : [255, 107, 53]
+  return /^#[\da-f]{6}$/i.test(color ?? '') ? [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16)) : [38, 34, 31]
 }
 function luminance(channels) {
   const linear = channels.map(channel => { const value = channel / 255; return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4 })
