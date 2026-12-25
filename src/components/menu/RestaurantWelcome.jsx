@@ -19,11 +19,14 @@ function openingStatus(restaurant) {
   return text ? text.trim() : null
 }
 
-function DeliveryWordmark({ platformKey, label }) {
-  const brand = platformKey === 'delivery_glovo_url' ? 'glovo'
+function deliveryBrand(platformKey) {
+  return platformKey === 'delivery_glovo_url' ? 'glovo'
     : platformKey === 'delivery_uber_eats_url' ? 'uber-eats'
     : platformKey === 'delivery_just_eat_url' ? 'just-eat' : 'custom'
-  return <span className={`restaurant-entry-wordmark ${brand}`} aria-hidden="true">{label}</span>
+}
+
+function DeliveryWordmark({ platformKey, label }) {
+  return <span className={`restaurant-entry-wordmark ${deliveryBrand(platformKey)}`} aria-hidden="true">{label}</span>
 }
 
 export default function RestaurantWelcome({ restaurant }) {
@@ -55,7 +58,7 @@ export default function RestaurantWelcome({ restaurant }) {
         {deliveryLinks.length > 0 && <section className="restaurant-entry-delivery" aria-labelledby="restaurant-entry-delivery-title">
           <h2 id="restaurant-entry-delivery-title">Pide a domicilio</h2>
           <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">
-            {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Pedir en ${label} (se abre en otra pestaña)`}><DeliveryWordmark platformKey={key} label={label} /></a>)}
+            {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={`restaurant-entry-platform ${deliveryBrand(key)}`} aria-label={`Pedir en ${label} (se abre en otra pestaña)`}><DeliveryWordmark platformKey={key} label={label} /></a>)}
           </nav>
         </section>}
         <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
