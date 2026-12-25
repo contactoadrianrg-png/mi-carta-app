@@ -1,6 +1,6 @@
-.restaurant-entry{min-height:100vh;min-height:100svh;background:#f3f0eb;padding:48px 32px;display:grid;place-items:center;color:#28251f;font-family:inherit}
+.restaurant-entry{min-height:100vh;min-height:100svh;background:#f5f5f3;padding:48px 32px;display:grid;place-items:center;color:#28251f;font-family:inherit}
 .restaurant-entry *{box-sizing:border-box}
-.restaurant-entry-card{width:100%;max-width:1120px;min-height:650px;display:grid;grid-template-columns:1.08fr 1fr;background:#fffdf9;border-radius:28px;overflow:hidden;box-shadow:0 24px 90px #30241713}
+.restaurant-entry-card{width:100%;max-width:1120px;min-height:650px;display:grid;grid-template-columns:1.08fr 1fr;background:#ffffff;border-radius:28px;overflow:hidden;box-shadow:0 24px 90px #30241713}
 .restaurant-entry-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:44px;min-width:0;background:#25251f}
 .restaurant-entry-photo,.restaurant-entry-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .restaurant-entry-photo{object-fit:cover;object-position:center}
@@ -14,38 +14,47 @@
 .restaurant-entry-initial{font:38px/1 var(--font-brand);color:#28251f}
 .restaurant-entry-identity h1{font:700 clamp(24px,2.6vw,34px)/1.15 var(--font-brand);letter-spacing:-.025em;margin:0;text-shadow:0 2px 15px #0003}
 .restaurant-entry-identity p{font-size:14px;line-height:1.6;color:#fffffff0;margin:12px 0 0;max-width:380px}
-.restaurant-entry-content{padding:64px 40px 36px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:#fffdf9}
-.restaurant-entry-actions{display:grid;gap:15px;margin-top:0}
-.restaurant-entry-action{min-height:96px;border-radius:20px;padding:18px;display:flex;align-items:center;gap:15px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;border:1px solid transparent}
+.restaurant-entry-content{padding:40px 36px 28px;display:flex;flex-direction:column;justify-content:center;min-width:0;background:#ffffff}
+.restaurant-entry-actions{display:grid;gap:11px;margin-top:0}
+.restaurant-entry-action{min-height:62px;border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;border:1px solid transparent}
 .restaurant-entry-action.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--entry-accent) 88%,#fff),var(--entry-accent));color:#fff;box-shadow:0 12px 26px color-mix(in srgb,var(--entry-accent) 28%,transparent)}
 .restaurant-entry-action.secondary{background:#fff;border-color:color-mix(in srgb,var(--entry-accent) 22%,#e4ddd2);color:#28251f;box-shadow:0 6px 18px #30241708}
 .restaurant-entry-action.unavailable{background:#f4f2ed;color:#6b655b;border-color:#ded8cd}
-.restaurant-entry-action-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;flex-shrink:0;background:#ffffff26;color:#fff}.restaurant-entry-action-icon svg{stroke-width:2.1}
+.restaurant-entry-action-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;flex-shrink:0;background:#ffffff26;color:#fff}.restaurant-entry-action-icon svg{stroke-width:2.1}
 .restaurant-entry-action.secondary .restaurant-entry-action-icon{background:color-mix(in srgb,var(--entry-accent) 12%,#fff);color:var(--entry-accent)}.restaurant-entry-action.unavailable .restaurant-entry-action-icon{background:#e9e4da;color:#8a8174}.restaurant-entry-action.secondary>svg{color:var(--entry-accent)}
 .restaurant-entry-action>span:nth-child(2){min-width:0;flex:1}
-.restaurant-entry-action strong{display:block;font:600 21px/1.25 var(--font-brand)}
+.restaurant-entry-action strong{display:block;flex:1;min-width:0;font:600 18px/1.25 var(--font-brand)}
 .restaurant-entry-action small{display:block;font-size:11.5px;line-height:1.5;margin-top:5px;color:#6f675c}.restaurant-entry-action.primary small{color:#ffffffe6}.restaurant-entry-action.unavailable small{color:#8a8174}
 .restaurant-entry-action>svg{flex-shrink:0;width:34px;height:34px;padding:7px;border-radius:50%;background:color-mix(in srgb,var(--entry-accent) 10%,#fff);stroke-width:2.1}.restaurant-entry-action.primary>svg{background:#ffffff26;color:#fff}
 .restaurant-entry-action:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--entry-accent) 42%,#e4ddd2);box-shadow:0 14px 28px #30241714}
 .restaurant-entry-action:focus-visible{outline:3px solid var(--entry-accent);outline-offset:4px}
 /* Large, text-only ordering buttons remain easy to read and tap on mobile. */
-.restaurant-entry-delivery{border-top:1px solid #e5dfd5;margin-top:32px;padding-top:26px}
-.restaurant-entry-delivery h2{font-family:inherit;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:#28251f;text-align:left;margin:0 0 18px}
+.restaurant-entry-delivery{border-top:1px solid #e8e8e4;margin-top:22px;padding-top:18px}
+.restaurant-entry-delivery h2{font-family:inherit;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:#28251f;text-align:left;margin:0 0 12px}
 .restaurant-entry-platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
-.restaurant-entry-platforms a{min-width:0;min-height:60px;display:flex;align-items:center;justify-content:center;padding:16px 14px;border:1px solid color-mix(in srgb,var(--entry-accent) 24%,#e4ddd2);border-radius:16px;color:#28251f;background:color-mix(in srgb,var(--entry-accent) 5%,#fff);text-decoration:none;text-align:center;font-size:18px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 2px 5px #30241706;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.restaurant-entry-platforms a{min-width:0;min-height:52px;display:flex;align-items:center;justify-content:center;padding:8px 10px;border:1px solid color-mix(in srgb,var(--entry-accent) 24%,#e4ddd2);border-radius:16px;color:#28251f;background:color-mix(in srgb,var(--entry-accent) 5%,#fff);text-decoration:none;text-align:center;font-size:18px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 2px 5px #30241706;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
 .restaurant-entry-platforms a:hover{background:color-mix(in srgb,var(--entry-accent) 11%,#fff);border-color:color-mix(in srgb,var(--entry-accent) 45%,#e4ddd2);box-shadow:0 8px 18px #30241710}
 .restaurant-entry-platforms a:active{background:#ece5da}
 .restaurant-entry-platforms a:focus-visible{outline:3px solid #28251f;outline-offset:4px}
-.restaurant-entry-footer{display:flex;align-items:center;justify-content:center;gap:14px;font:500 11.5px/1.5 var(--font-brand);letter-spacing:.01em;color:#8a8174;text-align:center;padding-top:38px}.restaurant-entry-footer strong{color:var(--entry-accent);font-weight:800}
+.restaurant-entry-footer{display:flex;align-items:center;justify-content:center;gap:14px;font:500 11.5px/1.5 var(--font-brand);letter-spacing:.01em;color:#8a8174;text-align:center;padding-top:24px}.restaurant-entry-footer strong{color:var(--entry-accent);font-weight:800}
 .restaurant-entry-footer>span:empty{flex:1;max-width:64px;height:1px;background:color-mix(in srgb,var(--entry-accent) 28%,#e8e1d6)}
-.restaurant-entry-state{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#fffdf9;text-align:center;color:#777467}
+.restaurant-entry-state{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;background:#ffffff;text-align:center;color:#777467}
 .restaurant-entry-state h1{font-size:22px;color:#28251f;font-weight:700;margin:0}
 .restaurant-entry-state p{font-size:14px;margin:0}
 .restaurant-entry-state button{min-height:48px;border:1px solid #d7d2c7;border-radius:12px;padding:12px 24px;color:#28251f;background:#fff}
 .restaurant-entry-spinner{height:32px;width:32px;border:2px solid #e5e1d8;border-top-color:#777467;border-radius:50%;animation:entry-spin .8s linear infinite}
 @keyframes entry-spin{to{transform:rotate(360deg)}}
-@media(max-width:767px){.restaurant-entry{padding:0;display:block;background:#fffdf9}.restaurant-entry-card{border-radius:0;box-shadow:none;grid-template-columns:1fr;min-height:100svh;grid-template-rows:auto 1fr}.restaurant-entry-hero{min-height:55svh;padding:90px 25px 48px}.restaurant-entry-tag{top:22px;left:24px}.restaurant-entry-logo,.restaurant-entry-initial{height:56px;width:56px;border-radius:14px;margin-bottom:15px}.restaurant-entry-initial{font-size:32px}.restaurant-entry-identity h1{font-size:clamp(19px,5.2vw,24px);line-height:1.15}.restaurant-entry-identity p{font-size:12px;margin-top:9px}.restaurant-entry-content{position:relative;border-radius:26px 26px 0 0;margin-top:-24px;padding:27px 24px 24px;justify-content:flex-start}.restaurant-entry-actions{margin-top:0;gap:13px}.restaurant-entry-action{min-height:88px;padding:16px;gap:13px}.restaurant-entry-action-icon{width:46px;height:46px;border-radius:15px}.restaurant-entry-action>svg{width:32px;height:32px;padding:7px}.restaurant-entry-action strong{font-size:21px}.restaurant-entry-action small{font-size:10px}.restaurant-entry-footer{padding-top:18px}}
+@media(max-width:767px){.restaurant-entry{padding:0;display:block;background:#ffffff}.restaurant-entry-card{border-radius:0;box-shadow:none;grid-template-columns:1fr;min-height:100svh;grid-template-rows:auto 1fr}.restaurant-entry-hero{min-height:40svh;padding:56px 22px 34px}.restaurant-entry-tag{top:22px;left:24px}.restaurant-entry-logo,.restaurant-entry-initial{height:56px;width:56px;border-radius:14px;margin-bottom:15px}.restaurant-entry-initial{font-size:32px}.restaurant-entry-identity h1{font-size:clamp(19px,5.2vw,24px);line-height:1.15}.restaurant-entry-identity p{font-size:12px;margin-top:9px}.restaurant-entry-content{position:relative;border-radius:24px 24px 0 0;margin-top:-20px;padding:20px 20px 20px;justify-content:flex-start}.restaurant-entry-actions{margin-top:0;gap:10px}.restaurant-entry-action{min-height:58px;padding:10px 13px;gap:11px}.restaurant-entry-action-icon{width:40px;height:40px;border-radius:12px}.restaurant-entry-action>svg{width:32px;height:32px;padding:7px}.restaurant-entry-action strong{font-size:17px}.restaurant-entry-action small{font-size:10px}.restaurant-entry-footer{padding-top:16px}}
 @media(min-width:768px) and (max-width:1000px){.restaurant-entry{padding:28px}.restaurant-entry-card{min-height:600px}.restaurant-entry-content{padding:40px 26px 28px}.restaurant-entry-hero{padding:30px}.restaurant-entry-action{gap:10px;padding:14px}.restaurant-entry-action strong{font-size:19px}.restaurant-entry-action small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.restaurant-entry-action,.restaurant-entry-platforms a{transition:none}.restaurant-entry-spinner{animation:none}}
 
-
+.restaurant-entry-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.restaurant-entry-open{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 11px;border-radius:999px;background:#ffffffeb;color:#14532d;font-size:12.5px;font-weight:700;box-shadow:0 4px 16px #00000022}
+.restaurant-entry-open>span{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #16a34a2e}
+.restaurant-entry-description{font-size:14px;line-height:1.55;color:#fffffff0;margin:10px 0 0;max-width:380px;text-shadow:0 1px 10px #0006}
+.restaurant-entry-wordmark{display:inline-flex;align-items:center;justify-content:center;padding:7px 14px;border-radius:999px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.restaurant-entry-wordmark.glovo{background:#ffc244;color:#003a2b;text-transform:lowercase;font-size:19px}
+.restaurant-entry-wordmark.uber-eats{background:#000;color:#fff;font-size:16px}
+.restaurant-entry-wordmark.just-eat{background:#f36805;color:#fff;font-size:16px}
+.restaurant-entry-wordmark.custom{background:color-mix(in srgb,var(--entry-accent) 14%,#fff);color:#28251f;font-size:15px}
+@media(max-width:767px){.restaurant-entry-description{font-size:12.5px}.restaurant-entry-delivery{margin-top:18px;padding-top:15px}.restaurant-entry-platforms{gap:9px}}

@@ -10,12 +10,29 @@ function reservationLink(value) {
   catch { return null }
 }
 
+// Estado de apertura configurable por restaurante: solo se muestra si hay
+// horario/estado real guardado. Nunca se afirma «24 horas» por defecto.
+function openingStatus(restaurant) {
+  if (restaurant.open_24_hours === true || restaurant.is_open_24h === true) return 'Abierto 24 horas'
+  const text = [restaurant.opening_status, restaurant.opening_hours_text, restaurant.opening_hours, restaurant.hours]
+    .find(value => typeof value === 'string' && value.trim())
+  return text ? text.trim() : null
+}
+
+function DeliveryWordmark({ platformKey, label }) {
+  const brand = platformKey === 'delivery_glovo_url' ? 'glovo'
+    : platformKey === 'delivery_uber_eats_url' ? 'uber-eats'
+    : platformKey === 'delivery_just_eat_url' ? 'just-eat' : 'custom'
+  return <span className={`restaurant-entry-wordmark ${brand}`} aria-hidden="true">{label}</span>
+}
+
 export default function RestaurantWelcome({ restaurant }) {
   const [failedImages, setFailedImages] = useState([])
   const theme = getTheme(restaurant.color_theme)
   const coverImage = [restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
+  const status = openingStatus(restaurant)
 
   return <main className="restaurant-entry" style={{ '--entry-accent': accentOnWhite(theme.primary) }}>
     <article className="restaurant-entry-card">
@@ -23,21 +40,22 @@ export default function RestaurantWelcome({ restaurant }) {
         {coverImage && <img className="restaurant-entry-photo" src={coverImage} alt="" onError={() => setFailedImages(previous => [...previous, coverImage])} />}
         <div className="restaurant-entry-shade" />
         <div className="restaurant-entry-identity">
-          <h1>{restaurant.name}</h1>
-          {restaurant.description && <p>{restaurant.description}</p>}
+          <h1 className="restaurant-entry-sr-only">{restaurant.name}</h1>
+          {status && <p className="restaurant-entry-open"><span aria-hidden="true" />{status}</p>}
+          {restaurant.description && <p className="restaurant-entry-description">{restaurant.description}</p>}
         </div>
       </section>
       <section className="restaurant-entry-content" aria-label="Acceso al restaurante">
         <nav className="restaurant-entry-actions" aria-label="Carta y reservas">
-          <Link to={`/carta/${restaurant.slug}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={25} /></span><span><strong>Ver la carta</strong><small>Platos, sabores y favoritos</small></span><ArrowUpRight size={22} /></Link>
-          {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={25} /></span><span><strong>Reservar mesa</strong><small>Elige tu próximo momento</small></span><ArrowUpRight size={22} /></a> : restaurant.slug === 'demo-rich-chicken-mxzvokmj' ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={25} /></span><span><strong>Reservar mesa</strong><small>Reservas online no disponibles</small></span></div>}
-        <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={25} /></span><span><strong>Pedir por WhatsApp</strong><small>Abierto 24 horas · Vallecas, Madrid</small></span><ArrowUpRight size={22} /></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Rich+Chicken+Vallecas+Madrid" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MapPin size={25} /></span><span><strong>Cómo llegar</strong><small>Vallecas, Madrid</small></span><ArrowUpRight size={22} /></a>
+          <Link to={`/carta/${restaurant.slug}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
+          {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong><ArrowUpRight size={20} /></a> : restaurant.slug === 'demo-rich-chicken-mxzvokmj' ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong></div>}
+          <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rich+Chicken+Vallecas+Madrid" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MapPin size={22} /></span><strong>Cómo llegar</strong><ArrowUpRight size={20} /></a>
         </nav>
         {deliveryLinks.length > 0 && <section className="restaurant-entry-delivery" aria-labelledby="restaurant-entry-delivery-title">
           <h2 id="restaurant-entry-delivery-title">Pide a domicilio</h2>
           <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">
-            {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Pedir en ${label} (se abre en otra pestaña)`}>{label}</a>)}
+            {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Pedir en ${label} (se abre en otra pestaña)`}><DeliveryWordmark platformKey={key} label={label} /></a>)}
           </nav>
         </section>}
         <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
