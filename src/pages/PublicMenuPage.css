@@ -513,7 +513,7 @@
     border-radius:0;
   }
   .messa-dish-detail-hero {
-    height:51%;
+    height:60%;
   }
 }
 .messa-daily-card{display:flex;align-items:center;gap:16px;width:calc(100% - 32px);max-width:1064px;margin:0 auto 20px;padding:14px;text-align:left;background:var(--menu-card);border:1px solid var(--menu-border);border-radius:20px;color:var(--menu-text);box-shadow:0 6px 24px #252a2106}
