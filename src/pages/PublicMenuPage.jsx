@@ -9,7 +9,6 @@ import { DailyMenuSheet } from '../components/menu/DailyMenu'
 import { normalizeDailyMenu } from '../lib/dailyMenu'
 import './PublicMenuPage.css'
 import { normalizeMenuSlides } from '../lib/menuSlides'
-import { RICH_CHICKEN_BANNER, isRichChickenDemo } from '../lib/richChickenDemo'
 import CategoryTabs from '../components/menu/CategoryTabs'
 import DishGridCard from '../components/menu/DishGridCard'
 import { LayoutList, PanelsTopLeft, UtensilsCrossed } from 'lucide-react'
@@ -139,8 +138,6 @@ export default function PublicMenuPage() {
   }, [planDishes, categories, activeCategory, showFavorites, favorites])
 
   const slides = useMemo(() => {
-    // Demo banner is a same-origin path; normalizeMenuSlides only accepts absolute URLs and would drop it.
-    if (isRichChickenDemo(restaurant)) return [{ id: 'rich-chicken-banner', image_url: RICH_CHICKEN_BANNER, title: restaurant.name }]
     const custom = !isFree ? normalizeMenuSlides(restaurant?.menu_slides) : []
     return custom.length ? custom : normalizeMenuSlides(restaurant?.banner_url ? [{ id: 'restaurant-banner', image_url: restaurant.banner_url, title: restaurant.name }] : [])
   }, [restaurant, isFree])

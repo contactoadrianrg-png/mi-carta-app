@@ -1,6 +1,6 @@
-import { readFile } from 'node:fs/promises'
+import { lookupSlug, isShowcase } from '../src/lib/demoRoutes.js'
 import sharp from 'sharp'
-import { imageVersion, isPublicRestaurantImage, restaurantCover, RICH_CHICKEN_DEMO_SLUG, RICH_CHICKEN_SHARE_VERSION } from '../server/restaurant-share.js'
+import { imageVersion, isPublicRestaurantImage, restaurantCover } from '../server/restaurant-share.js'
 
 const MAX_BYTES = 8 * 1024 * 1024
 const WIDTH = 1200
@@ -39,41 +39,10 @@ export async function wideCoverJpeg(buffer) {
   return output
 }
 
-async function demoBanner(req, file) {
-  const candidates = [
-    new URL('../public/' + file, import.meta.url),
-    new URL('../dist/' + file, import.meta.url),
-  ]
-  for (const candidate of candidates) {
-    try { return await readFile(candidate) } catch { /* try next */ }
-  }
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim()
-  if (/^[a-z0-9.-]+(?::\d+)?$/i.test(host)) {
-    const response = await fetch('https://' + host + '/' + file, { signal: AbortSignal.timeout(8000) })
-    if (response.ok) return Buffer.from(await response.arrayBuffer())
-  }
-  throw new Error('Demo banner unavailable')
-}
-
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end()
   const slug = typeof req.query.slug === 'string' ? req.query.slug : ''
   if (!/^[a-z0-9][a-z0-9_-]{0,149}$/i.test(slug)) return res.status(400).end()
-  if (slug === RICH_CHICKEN_DEMO_SLUG) {
-    try {
-      const file = 'rich-chicken-banner.svg'
-      const image = await wideCoverJpeg(await demoBanner(req, file))
-      const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION
-      res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
-      res.setHeader('Content-Type', 'image/jpeg')
-      res.setHeader('Content-Length', String(image.length))
-      return res.status(200).end(req.method === 'HEAD' ? undefined : image)
-    } catch (error) {
-      console.warn('Demo share image:', error?.message || 'Unknown error')
-      res.setHeader('Cache-Control', 'no-store')
-      return res.status(503).end()
-    }
-  }
   const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim()
   const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\x20-\x7E]/g, '').trim()
   let cover = null
@@ -81,7 +50,7 @@ export default async function handler(req, res) {
     if (!supabaseUrl || !key) throw new Error('Public configuration missing')
     const lookup = new URL('/rest/v1/restaurants', supabaseUrl)
     lookup.searchParams.set('select', 'slug,active,welcome_image_url,banner_url,logo_url')
-    lookup.searchParams.set('slug', 'eq.' + slug)
+    lookup.searchParams.set('slug', 'eq.' + lookupSlug(slug))
     lookup.searchParams.set('limit', '1')
     const result = await fetch(lookup, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(5000) })
     if (!result.ok) throw new Error('Restaurant lookup failed')
@@ -93,7 +62,7 @@ export default async function handler(req, res) {
     if (!source.ok || Number(source.headers.get('content-length')) > MAX_BYTES) throw new Error('Image unavailable or too large')
     const bytes = Buffer.from(await source.arrayBuffer())
     if (bytes.length > MAX_BYTES) throw new Error('Image too large')
-    const image = await landscapeJpeg(bytes)
+    const image = isShowcase(restaurant) ? await wideCoverJpeg(bytes) : await landscapeJpeg(bytes)
     const versioned = req.query.v === imageVersion(cover)
     res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
     res.setHeader('Content-Type', 'image/jpeg')

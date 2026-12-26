@@ -1,3 +1,4 @@
+import { publicSlug } from '../lib/demoRoutes.js'
 import { useState, useEffect, useRef } from 'react'
 import { useScreenNavigation } from '../hooks/useScreenNavigation'
 import { useAuth } from '../context/AuthContext'
@@ -357,7 +358,7 @@ export default function DashboardPage() {
   }, [restaurant?.id, activeTab])
 
   const plan    = restaurant?.plan || 'free'
-  const socialUrl = restaurant ? `${window.location.origin}/carta/${restaurant.slug}` : ''
+  const socialUrl = restaurant ? `${window.location.origin}/carta/${publicSlug(restaurant.slug)}` : ''
   const menuUrl = socialUrl ? `${socialUrl}/menu` : ''
 
   if (loading) {

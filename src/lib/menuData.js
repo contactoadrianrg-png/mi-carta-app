@@ -1,6 +1,8 @@
+import { lookupSlug } from './demoRoutes.js'
+
 export async function loadPublicMenu(client, slug) {
   const { data: restaurant, error } = await client.from('restaurants')
-    .select('*').eq('slug', slug).maybeSingle()
+    .select('*').eq('slug', lookupSlug(slug)).maybeSingle()
   if (error) throw error
   if (!restaurant || restaurant.active === false) {
     return { restaurant, categories: [], dishes: [] }

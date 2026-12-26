@@ -1,5 +1,6 @@
+import { lookupSlug, publicSlug } from '../src/lib/demoRoutes.js'
 import { readFile } from 'node:fs/promises'
-import { shareImage, RICH_CHICKEN_DEMO_SLUG } from '../server/restaurant-share.js'
+import { shareImage } from '../server/restaurant-share.js'
 // Public restaurant link metadata and the normal Vite application shell.
 // Only public restaurant fields are requested using the same anonymous key as the SPA.
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
@@ -12,16 +13,16 @@ function publicOrigin(req) {
 }
 
 export function previewHtml({ restaurant, canonical, origin, section, themeColor }) {
-  const name = restaurant?.slug === RICH_CHICKEN_DEMO_SLUG ? 'Rich Chicken' : restaurant?.name?.trim() || 'Messa'
+  const name = restaurant?.name?.trim() || 'Messa'
   const title = section === 'menu' ? name + ' · Carta digital' : name
-  const description = restaurant?.slug === RICH_CHICKEN_DEMO_SLUG ? 'Carta, WhatsApp, ubicación y delivery en un solo enlace.' : restaurant?.description?.trim() || (restaurant ? 'Carta, WhatsApp, ubicación y delivery en un solo enlace.' : 'Cartas digitales para restaurantes.')
+  const description = restaurant?.description?.trim() || (restaurant ? 'Carta, WhatsApp, ubicación y delivery en un solo enlace.' : 'Cartas digitales para restaurantes.')
   const { url: image, landscape } = shareImage({ restaurant, origin })
   const meta = (property, value) => '<meta property="' + property + '" content="' + escapeHtml(value) + '" />'
   const nameMeta = (name, value) => '<meta name="' + name + '" content="' + escapeHtml(value) + '" />'
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />' +
     '<title>' + escapeHtml(title) + '</title>' +
-    nameMeta('description', description) + nameMeta('theme-color', !section && restaurant?.slug === 'demo-rich-chicken-mxzvokmj' ? '#0d0c09' : !section && /^#[0-9a-f]{6}$/i.test(themeColor || '') ? themeColor : '#fffdf9') +   nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
+    nameMeta('description', description) + nameMeta('theme-color', !section && /^#[0-9a-f]{6}$/i.test(themeColor || '') ? themeColor : '#fffdf9') +   nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
     meta('og:image:secure_url', image) +
@@ -68,7 +69,7 @@ export default async function handler(req, res) {
   const section = typeof req.query.section === 'string' ? req.query.section : ''
   if (!/^[a-z0-9][a-z0-9_-]{0,149}$/i.test(slug) || (section && !/^[a-z0-9_-]{1,149}$/i.test(section))) return res.status(400).end()
   const origin = publicOrigin(req)
-  const canonical = origin + '/carta/' + encodeURIComponent(slug) + (section ? '/' + encodeURIComponent(section) : '')
+  const canonical = origin + '/carta/' + encodeURIComponent(publicSlug(slug)) + (section ? '/' + encodeURIComponent(section) : '')
   const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim()
   const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\x20-\x7E]/g, '').trim()
   const shellResult = getAppShell().catch(() => null)
@@ -78,7 +79,7 @@ export default async function handler(req, res) {
     if (!supabaseUrl || !key) throw new Error('Public Supabase configuration missing')
     const url = new URL('/rest/v1/restaurants', supabaseUrl)
     url.searchParams.set('select', 'slug,name,description,welcome_image_url,banner_url,logo_url,active')
-    url.searchParams.set('slug', 'eq.' + slug)
+    url.searchParams.set('slug', 'eq.' + lookupSlug(slug))
     url.searchParams.set('limit', '1')
     const response = await fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(5000) })
     if (!response.ok) throw new Error('Restaurant lookup failed: ' + response.status)

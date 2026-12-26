@@ -64,9 +64,9 @@
 .restaurant-entry-wordmark.custom{font-size:18px}
 @media(max-width:767px){.restaurant-entry-description{font-size:12.5px}.restaurant-entry-delivery{margin-top:18px;padding-top:15px}.restaurant-entry-platforms{gap:10px}.restaurant-entry-platforms a{min-height:58px;padding:10px 13px}}
 
-/* Rich Chicken demo cover: keep logo and chicken centred, light shade so food stays visible. */
-.restaurant-entry-hero.rich-chicken-demo .restaurant-entry-photo{object-position:center 45%}
-.restaurant-entry-hero.rich-chicken-demo .restaurant-entry-shade{background:linear-gradient(180deg,#16140f10 55%,#16140f59 100%)}
+/* Portada con identidad integrada. */
+.restaurant-entry-hero.branded-cover .restaurant-entry-photo{object-position:center 45%}
+.restaurant-entry-hero.branded-cover .restaurant-entry-shade{background:linear-gradient(180deg,#16140f10 55%,#16140f59 100%)}
 
 /* Banner común: mismo sitio y tamaño para todos; cada restaurante su
    foto, su logo/nombre y su color. Sin foto, banner de su color con
@@ -75,3 +75,12 @@
 .restaurant-banner .restaurant-entry-open{margin-top:10px}
 @media(max-width:767px){.restaurant-banner{height:30svh;min-height:0;max-height:30svh}.restaurant-banner .restaurant-entry-logo,.restaurant-banner .restaurant-entry-initial{height:48px;width:48px;margin-bottom:10px}}
 @media(max-width:767px){.restaurant-banner .restaurant-entry-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+
+.maibacht-showcase{background:#07120e;color:#f0ead6}
+.maibacht-showcase .restaurant-entry-content{background:#101d17}
+.maibacht-showcase .restaurant-entry-action:not(.unavailable){background:linear-gradient(115deg,#f0d496,#c9a458);color:#152319;box-shadow:0 6px 18px #0002}
+.maibacht-showcase .restaurant-entry-action .restaurant-entry-action-icon,.maibacht-showcase .restaurant-entry-action:not(.unavailable)>svg{background:#18281e18;color:inherit}
+.maibacht-showcase .restaurant-entry-delivery{border-color:#e4c47f38}
+.maibacht-showcase .restaurant-entry-delivery h2,.maibacht-showcase .restaurant-entry-footer strong{color:#e4c47f}
+.maibacht-showcase .restaurant-entry-footer{color:#c6c8bc}
+.maibacht-showcase .restaurant-entry-footer>span:first-child,.maibacht-showcase .restaurant-entry-footer>span:last-child{background:#e4c47f38}

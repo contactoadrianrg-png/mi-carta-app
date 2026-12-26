@@ -1,3 +1,4 @@
+import { lookupSlug } from '../lib/demoRoutes.js'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { UtensilsCrossed } from 'lucide-react'
@@ -14,7 +15,7 @@ export default function WelcomePage() {
   useEffect(() => {
     let alive = true
     setStatus('loading')
-    supabase.from('restaurants').select('*').eq('slug', slug).maybeSingle()
+    supabase.from('restaurants').select('*').eq('slug', lookupSlug(slug)).maybeSingle()
       .then(({ data, error }) => {
         if (!alive) return
         if (error) setStatus('error')

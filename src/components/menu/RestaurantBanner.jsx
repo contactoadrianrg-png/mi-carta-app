@@ -6,21 +6,20 @@ import { useState } from 'react'
 //   segura inferior.
 // - Sin foto: banner del color del restaurante con su logo o su inicial
 //   y su nombre. Nunca un hueco vacío ni un logo inventado.
-// Rich Chicken conserva su banner de llamas tal cual (el nombre ya va en
-// la imagen).
+// Si el nombre ya forma parte de la portada, conserva solo el encabezado accesible.
 export default function RestaurantBanner({ restaurant, coverImage, status, variant, onCoverError }) {
   const [failedLogo, setFailedLogo] = useState(null)
   const logo = restaurant.logo_url && restaurant.logo_url !== failedLogo ? restaurant.logo_url : null
   const initial = (restaurant.name || 'M').trim().charAt(0).toUpperCase() || 'M'
 
   return <section
-    className={`restaurant-entry-hero restaurant-banner ${!coverImage ? 'without-image' : ''} ${variant === 'rich-chicken' ? 'rich-chicken-demo' : ''}`}
+    className={`restaurant-entry-hero restaurant-banner ${!coverImage ? 'without-image' : ''} ${variant === 'branded' ? 'branded-cover' : ''}`}
     aria-label={restaurant.name}
   >
     {coverImage && <img className="restaurant-entry-photo" src={coverImage} alt="" onError={onCoverError} />}
     <div className="restaurant-entry-shade" />
     <div className="restaurant-entry-identity">
-      {variant === 'rich-chicken' ? <>
+      {variant === 'branded' ? <>
         <h1 className="restaurant-entry-sr-only">{restaurant.name}</h1>
         {status && <p className="restaurant-entry-open"><span aria-hidden="true" />{status}</p>}
         {restaurant.description && <p className="restaurant-entry-description">{restaurant.description}</p>}

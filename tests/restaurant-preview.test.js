@@ -45,11 +45,11 @@ test('builds a versioned per-restaurant cover URL only for public project storag
   assert.equal(shareImage({ restaurant, origin, supabaseUrl: 'https://other.example' }).landscape, false)
 })
 
-test('Rich Chicken demo shares the flames banner 1200x630, not a database cover', async () => {
-  const restaurant = { slug: 'demo-rich-chicken-mxzvokmj', name: 'Rich Chicken', welcome_image_url: 'https://db.example/storage/v1/object/public/covers/old.jpg' }
+test('Maibacht demo shares the configured cover at 1200x630', async () => {
+  const restaurant = { slug: 'demo-rich-chicken-mxzvokmj', name: 'Maibacht Kitchen', welcome_image_url: 'https://db.example/storage/v1/object/public/covers/mk.webp' }
   const card = shareImage({ restaurant, origin, supabaseUrl: 'https://db.example' })
   assert.equal(card.landscape, true)
-  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-rich-chicken-mxzvokmj&v=flames-og-1200x630-v1/)
+  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-maibacht-kitchen-mxzvokmj&v=[a-f0-9]{20}/)
   const banner = await sharp({ create: { width: 1672, height: 941, channels: 3, background: '#1a0505' } }).png().toBuffer()
   const output = await wideCoverJpeg(banner)
   const meta = await sharp(output).metadata()
@@ -58,9 +58,15 @@ test('Rich Chicken demo shares the flames banner 1200x630, not a database cover'
   assert.equal(meta.format, 'jpeg')
 })
 
-test('Open Graph declares 1200x630 with Rich Chicken title and description', () => {
-  const html = previewHtml({ restaurant: { slug: 'demo-rich-chicken-mxzvokmj', name: 'Otro nombre' }, canonical, origin })
-  assert.match(html, /og:title" content="Rich Chicken"/)
+test('Open Graph declares 1200x630 with the current demo title and description', t => {
+  const previous = process.env.VITE_SUPABASE_URL
+  process.env.VITE_SUPABASE_URL = 'https://db.example'
+  t.after(() => {
+    if (previous === undefined) delete process.env.VITE_SUPABASE_URL
+    else process.env.VITE_SUPABASE_URL = previous
+  })
+  const html = previewHtml({ restaurant: { slug: 'demo-rich-chicken-mxzvokmj', name: 'Maibacht Kitchen', banner_url: 'https://db.example/storage/v1/object/public/covers/mk.webp' }, canonical, origin })
+  assert.match(html, /og:title" content="Maibacht Kitchen"/)
   assert.match(html, /og:description" content="Carta, WhatsApp, ubicación y delivery en un solo enlace\."/)
   assert.match(html, /og:image:width" content="1200"/)
   assert.match(html, /og:image:height" content="630"/)

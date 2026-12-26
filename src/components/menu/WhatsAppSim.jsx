@@ -3,11 +3,11 @@ import { X } from 'lucide-react'
 import './WhatsAppSim.css'
 
 // Simulación Messa Plus: cómo respondería el WhatsApp del restaurante.
-// Solo se activa en restaurantes con Plus (hoy, la demo Rich Chicken).
+// Solo se activa en restaurantes con Plus.
 // No es WhatsApp real: es la muestra de venta dentro del enlace.
-const MENU = ['🍗 Ver carta', '📍 Ubicación', '🛵 Delivery', '🕐 Horarios', '❓ Una duda', '📅 Reservar mesa']
+const MENU = ['🍽️ Ver carta', '📍 Ubicación', '🛵 Delivery', '🕐 Horarios', '❓ Una duda', '📅 Reservar mesa']
 const ASK = {
-  '🍗 Ver carta': '¿Me enseñas la carta?',
+  '🍽️ Ver carta': '¿Me enseñas la carta?',
   '📍 Ubicación': '¿Dónde estáis?',
   '🛵 Delivery': '¿Hacéis delivery?',
   '🕐 Horarios': '¿Qué horario tenéis?',
@@ -46,7 +46,7 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
   async function answer(pick) {
     await wait(350); await typing()
     if (!alive.current) return
-    if (pick.endsWith('Ver carta')) bubble('Claro, esto es lo que más sale 🍗<div class="wa-row"><span>Pollo crujiente</span><b>9,90 €</b></div><div class="wa-row"><span>Alitas picantes</span><b>7,50 €</b></div><div class="wa-row"><span>Burger Rich</span><b>11,90 €</b></div><div class="wa-row"><span>Patatas</span><b>3,90 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">precios de ejemplo</span>', 'bot')
+    if (pick.endsWith('Ver carta')) bubble('Claro, esto es lo que más sale 🍽️<div class="wa-row"><span>Pollo crujiente</span><b>9,90 €</b></div><div class="wa-row"><span>Alitas picantes</span><b>7,50 €</b></div><div class="wa-row"><span>Hamburguesa de la casa</span><b>11,90 €</b></div><div class="wa-row"><span>Patatas</span><b>3,90 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">precios de ejemplo</span>', 'bot')
     else if (pick === '📍 Ubicación') bubble(`Estamos aquí 📍<br><b>${restaurant.name}</b> · zona centro <span class="wa-small">(ejemplo demo)</span><br><span class="wa-linkbtn">🧭 Cómo llegar</span>`, 'bot')
     else if (pick === '🛵 Delivery') bubble('Sí, pedimos a domicilio 🛵 Elige dónde:<div class="wa-deliv"><span class="wa-glovo">Glovo</span><span class="wa-uber">Uber Eats</span></div>', 'bot')
     else if (pick === '🕐 Horarios') bubble('Abrimos <b>24 horas</b> 🕐 <span class="wa-small">(ejemplo demo)</span><br>Ahora mismo estamos abiertos.', 'bot')
@@ -71,7 +71,7 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
     bubble(`Hola, tu mesa es hoy a las <b>${hour}</b>. ¿Sigue en pie?`, 'bot')
     await chips(['Sí, confirmo', 'No puedo ir'], o => bubble(o, 'me'))
     await wait(350); await typing()
-    bubble('Perfecto, te esperamos 🍗', 'bot')
+    bubble('Perfecto, te esperamos 🍽️', 'bot')
     await wait(1000)
     divider('⭐ Después de la visita · reseña automática')
     await typing()
@@ -87,7 +87,7 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
     if (!alive.current) return
     if (first) {
       await typing()
-      bubble(`¡Hola! Soy el WhatsApp de <b>${restaurant.name}</b> 🍗 ¿En qué te ayudo?`, 'bot')
+      bubble(`¡Hola! Soy el WhatsApp de <b>${restaurant.name}</b> 🍽️ ¿En qué te ayudo?`, 'bot')
     } else {
       await wait(500)
       bubble('¿Algo más?', 'bot')
