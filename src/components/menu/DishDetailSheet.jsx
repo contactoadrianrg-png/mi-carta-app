@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Heart } from 'lucide-react'
-import { textOnAccent, accentOnWhite } from '../../lib/menuContrast'
+import { accentOnWhite } from '../../lib/menuContrast'
 
 const DEFAULT_THEME = { accent: '#FF6B35', bgTint: '#FFF8F2' }
 
@@ -68,7 +68,7 @@ export default function DishDetailSheet({ dish, onClose, theme, isFavorite = fal
         </div>
 
         {/* Contenido */}
-        <div className="flex-1 overflow-y-auto bg-white rounded-t-3xl -mt-5 relative z-10 px-5 pt-6 pb-28">
+        <div className="flex-1 overflow-y-auto bg-white rounded-t-3xl -mt-5 relative z-10 px-5 pt-6 pb-8">
           <h2 id="dish-detail-title" className="font-bold text-[#1A1A1A] leading-tight break-words" style={{ fontSize: 30 }}>{dish.name}</h2>
 
           <div className="mt-4 flex items-baseline gap-3">
@@ -127,23 +127,7 @@ export default function DishDetailSheet({ dish, onClose, theme, isFavorite = fal
           )}
         </div>
 
-        {/* Barra inferior fija */}
-        <div className="messa-dish-detail-footer absolute bottom-0 inset-x-0 bg-white border-t border-gray-100 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-5 py-4 flex flex-wrap gap-3 items-center justify-between z-20">
-          <div>
-            <p className="text-xs text-gray-400 leading-none mb-1">{priceLabel}</p>
-            <p className="font-bold text-xl leading-none" style={{ color: accentOnWhite(accent) }}>{Number(dish.price).toFixed(2)}€</p>
-          </div>
-          {onToggleFavorite && <button
-            type="button"
-            onClick={onToggleFavorite}
-            aria-pressed={isFavorite}
-            className="flex items-center gap-2 text-white px-5 py-3.5 rounded-2xl font-semibold text-sm active:scale-95 transition-transform shadow-md"
-            style={{ backgroundColor: accent, color: textOnAccent(accent), boxShadow: `0 4px 14px ${accent}50`, maxWidth: '100%' }}
-          >
-            <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
-            {isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}
-          </button>}
-        </div>
+
       </div>
     </>
   )
