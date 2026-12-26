@@ -40,7 +40,7 @@ export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_
   if (restaurant?.slug === MAIBACHT_DEMO_SLUG) {
     const url = new URL('/api/restaurant-share-image', origin)
     url.searchParams.set('slug', restaurant.slug)
-    url.searchParams.set('v', 'maibacht-v2')
+    url.searchParams.set('v', 'maibacht-v3')
     return { url: url.href, landscape: true }
   }
   const cover = restaurantCover(restaurant)

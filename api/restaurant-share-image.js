@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     try {
       const file = slug === MAIBACHT_DEMO_SLUG ? 'maibacht-demo-share.svg' : 'rich-chicken-banner.svg'
       const image = await squareCoverJpeg(await demoBanner(req, file))
-      const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION || req.query.v === 'maibacht-v2'
+      const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION || req.query.v === 'maibacht-v3'
       res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
       res.setHeader('Content-Type', 'image/jpeg')
       res.setHeader('Content-Length', String(image.length))

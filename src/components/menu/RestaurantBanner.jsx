@@ -23,7 +23,6 @@ export default function RestaurantBanner({ restaurant, coverImage, status, varia
       {variant === 'maibacht' ? <>
         <img className="maibacht-logo" src={logo || '/maibacht-logo.svg'} alt="Logo Maibacht Kitchen" />
         <h1 className="maibacht-name">Maibacht Kitchen</h1>
-        <p className="maibacht-eyebrow">Nueva administración</p>
         <p className="restaurant-entry-description">{restaurant.description}</p>
         <span className="maibacht-demo-pill">Demo Messa Plus</span>
       </> : variant === 'rich-chicken' ? <>
