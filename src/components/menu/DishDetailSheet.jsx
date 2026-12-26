@@ -10,9 +10,11 @@ export default function DishDetailSheet({ dish, onClose, theme, isFavorite = fal
   const [failedImage, setFailedImage] = useState(null)
 
   useEffect(() => {
-    const prev = document.body.style.overflow
+    const scrollY = window.scrollY
+    const body = document.body
+    const previousBodyStyle = { overflow: body.style.overflow, position: body.style.position, top: body.style.top, width: body.style.width }
     const previousFocus = document.activeElement
-    document.body.style.overflow = 'hidden'
+    Object.assign(body.style, { overflow: 'hidden', position: 'fixed', top: `-${scrollY}px`, width: '100%' })
     dialogRef.current?.focus()
     const handleKey = (event) => {
       if (event.key === 'Escape') { event.preventDefault(); onClose(); return }
@@ -29,7 +31,8 @@ export default function DishDetailSheet({ dish, onClose, theme, isFavorite = fal
     }
     document.addEventListener('keydown', handleKey)
     return () => {
-      document.body.style.overflow = prev
+      Object.assign(body.style, previousBodyStyle)
+      window.scrollTo(0, scrollY)
       document.removeEventListener('keydown', handleKey)
       if (previousFocus?.isConnected) previousFocus.focus()
     }
