@@ -14,6 +14,7 @@ export const MAIBACHT_RESTAURANT = {
   plan: 'pro',
   color_theme: null,
   theme: 'default',
+  logo_url: '/maibacht-logo.svg',
 }
 
 // Carta de ejemplo para enseñar la demo; no son platos ni precios reales.

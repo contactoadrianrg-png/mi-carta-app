@@ -7,6 +7,7 @@ import { getDeliveryLinks } from '../../lib/deliveryLinks'
 import { RICH_CHICKEN_ACCENT, RICH_CHICKEN_COVER, isRichChickenDemo } from '../../lib/richChickenDemo'
 import { MAIBACHT_ACCENT, isMaibachtDemo } from '../../lib/maibachtDemo'
 import WhatsAppSim from './WhatsAppSim'
+import RestaurantBanner from './RestaurantBanner'
 
 function reservationLink(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null }
@@ -38,7 +39,7 @@ export default function RestaurantWelcome({ restaurant }) {
   // Chicken). ?wa=1 abre la simulación directa, para el mensaje de venta.
   const maibacht = isMaibachtDemo(restaurant)
   const whatsappSim = isRichChickenDemo(restaurant) || maibacht
-  const [waOpen, setWaOpen] = useState(() => whatsappSim && new URLSearchParams(window.location.search).get('wa') === '1')
+  const [waOpen, setWaOpen] = useState(() => whatsappSim && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('wa') === '1')
   const theme = getTheme(restaurant.color_theme)
   // Una sola familia de color: la identidad del restaurante manda en sus botones.
   const accent = isRichChickenDemo(restaurant) ? RICH_CHICKEN_ACCENT : maibacht ? MAIBACHT_ACCENT : theme.primary
@@ -50,23 +51,13 @@ export default function RestaurantWelcome({ restaurant }) {
 
   return <main className={`restaurant-entry ${maibacht ? 'maibacht-demo' : ''}`} style={{ '--entry-accent': maibacht ? accent : accentOnWhite(accent) }}>
     <article className="restaurant-entry-card">
-      <section className={`restaurant-entry-hero ${!coverImage ? 'without-image' : ''} ${isRichChickenDemo(restaurant) ? 'rich-chicken-demo' : ''}`} aria-label={restaurant.name}>
-        {coverImage && <img className="restaurant-entry-photo" src={coverImage} alt="" onError={() => setFailedImages(previous => [...previous, coverImage])} />}
-        <div className="restaurant-entry-shade" />
-        <div className="restaurant-entry-identity">
-          {maibacht ? <>
-            <span className="maibacht-monogram" aria-hidden="true">M</span>
-            <h1 className="maibacht-name">Maibacht<br />Kitchen</h1>
-            <p className="maibacht-eyebrow">Nueva administración</p>
-            <p className="restaurant-entry-description">{restaurant.description}</p>
-            <span className="maibacht-demo-pill">Demo Messa Plus</span>
-          </> : <>
-            <h1 className="restaurant-entry-sr-only">{restaurant.name}</h1>
-            {status && <p className="restaurant-entry-open"><span aria-hidden="true" />{status}</p>}
-            {restaurant.description && <p className="restaurant-entry-description">{restaurant.description}</p>}
-          </>}
-        </div>
-      </section>
+      <RestaurantBanner
+        restaurant={restaurant}
+        coverImage={coverImage}
+        status={status}
+        variant={maibacht ? 'maibacht' : isRichChickenDemo(restaurant) ? 'rich-chicken' : 'standard'}
+        onCoverError={() => setFailedImages(previous => [...previous, coverImage])}
+      />
       <section className="restaurant-entry-content" aria-label="Acceso al restaurante">
         <nav className="restaurant-entry-actions" aria-label="Carta y reservas">
           <Link to={`/carta/${restaurant.slug}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
