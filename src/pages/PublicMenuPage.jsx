@@ -129,6 +129,7 @@ export default function PublicMenuPage() {
     saveMenuFavorites(slug, next)
   }
 
+  const maibacht = isMaibachtDemo(restaurant)
   const plan = restaurant?.plan || 'free'
   const isFree = plan === 'free'
   const theme = (restaurant?.theme && restaurant.theme !== 'default')
@@ -212,19 +213,19 @@ export default function PublicMenuPage() {
         <span className="is-active" title="Vista normal"><LayoutList size={19} /></span>
         <Link to={`/carta/${slug}/descubre${activeCategory ? `?category=${encodeURIComponent(activeCategory)}` : ''}`} title="Vista feed" aria-label="Cambiar a vista feed"><PanelsTopLeft size={19} /></Link>
       </nav>
-      <RestaurantHeader restaurant={restaurant} theme={theme} favoriteCount={planDishes.filter(dish => favorites.includes(dish.id)).length} showFavorites={showFavorites} onToggleFavorites={() => openScreen({ category: null, favorites: !showFavorites, dishId: null, daily: false })} />
-      {/* Banner común también en la carta: mismo banner de la página de
-          enlace, con su logo real. Hoy la demo Maibacht; el resto sigue
-          con sus slides/banner de siempre. */}
-      {!showFavorites && isMaibachtDemo(restaurant) && (
+      {/* Maibacht: el banner común es la única cabecera de la carta.
+          Sin RestaurantHeader ni slides encima/debajo, para no duplicar
+          nombre, logo ni bloque de destacados antes de los platos. */}
+      {!maibacht && <RestaurantHeader restaurant={restaurant} theme={theme} favoriteCount={planDishes.filter(dish => favorites.includes(dish.id)).length} showFavorites={showFavorites} onToggleFavorites={() => openScreen({ category: null, favorites: !showFavorites, dishId: null, daily: false })} />}
+      {maibacht && (
         <div className="restaurant-entry maibacht-demo messa-menu-banner-wrap">
           <RestaurantBanner restaurant={restaurant} variant="maibacht" />
         </div>
       )}
-      {!showFavorites && <MenuHighlights slides={slides} />}
+      {!maibacht && !showFavorites && <MenuHighlights slides={slides} />}
       {/* Botones de delivery en la carta, igual plantilla que en la
           página de enlace: botón completo en el color de la plataforma. */}
-      {isMaibachtDemo(restaurant) && getDeliveryLinks(restaurant).length > 0 && (
+      {maibacht && getDeliveryLinks(restaurant).length > 0 && (
         <section className="restaurant-entry-delivery messa-menu-delivery" aria-labelledby="messa-menu-delivery-title">
           <h2 id="messa-menu-delivery-title">Pide a domicilio</h2>
           <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">

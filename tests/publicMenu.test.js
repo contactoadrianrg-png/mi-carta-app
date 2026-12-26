@@ -224,3 +224,21 @@ test('Atrás restaura categorías, favoritos y menú del día sin abandonar la c
   assert.equal(tree.root.findAllByProps({role:'dialog'}).length,0)
  } finally {if(tree)await act(async()=>tree.unmount())}
 })
+
+test('carta Maibacht: banner única cabecera, delivery debajo y sin duplicados', async () => {
+  setup(); let tree
+  try {
+    await act(async () => { tree = create(view('/carta/demo-maibacht-kitchen/menu')) })
+    const rendered = text(tree)
+    assert.equal(tree.root.findAllByType('h1').length, 1)
+    assert.equal(nodeText(tree.root.findByType('h1')), 'Maibacht Kitchen')
+    assert.doesNotMatch(rendered, /BIENVENIDO A NUESTRA MESA/)
+    assert.doesNotMatch(rendered, /Nueva administración/)
+    assert.match(rendered, /Pide a domicilio/)
+    assert.match(rendered, /Glovo/)
+    assert.match(rendered, /Uber Eats/)
+    assert.match(rendered, /Platos destacados/)
+    assert.ok(rendered.indexOf('Demo Messa Plus') < rendered.indexOf('Pide a domicilio'))
+    assert.ok(rendered.indexOf('Uber Eats') < rendered.indexOf('Platos destacados'))
+  } finally { if (tree) await act(async () => tree.unmount()) }
+})
