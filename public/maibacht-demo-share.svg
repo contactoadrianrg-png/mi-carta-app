@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#0d0c09"/>
+  <ellipse cx="540" cy="60" rx="560" ry="420" fill="#c9a227" opacity="0.16"/>
+  <circle cx="540" cy="300" r="105" fill="none" stroke="#c9a227" stroke-width="4"/>
+  <text x="540" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="120" font-weight="700" fill="#e8cf8a">M</text>
+  <text x="540" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="96" font-weight="700" letter-spacing="6" fill="#f3e5bb">MAIBACHT</text>
+  <text x="540" y="655" text-anchor="middle" font-family="Georgia, serif" font-size="96" font-weight="700" letter-spacing="14" fill="#f3e5bb">KITCHEN</text>
+  <text x="540" y="750" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" letter-spacing="12" fill="#c9a227">NUEVA ADMINISTRACIÓN</text>
+  <text x="540" y="830" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" fill="#d8cdb2">Donde el lujo se convierte en experiencia</text>
+</svg>

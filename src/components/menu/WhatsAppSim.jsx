@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
+import { isMaibachtDemo } from '../../lib/maibachtDemo'
 import './WhatsAppSim.css'
 
 // Simulación Messa Plus: cómo respondería el WhatsApp del restaurante.
 // Solo se activa en restaurantes con Plus (hoy, la demo Rich Chicken).
 // No es WhatsApp real: es la muestra de venta dentro del enlace.
-const MENU = ['🍗 Ver carta', '📍 Ubicación', '🛵 Delivery', '🕐 Horarios', '❓ Una duda', '📅 Reservar mesa']
+const MENU = ['🍽️ Ver carta', '📍 Ubicación', '🛵 Delivery', '🕐 Horarios', '❓ Una duda', '📅 Reservar mesa']
+const RICH_MENU = ['🍗 Ver carta', '📍 Ubicación', '🛵 Delivery', '🕐 Horarios', '❓ Una duda', '📅 Reservar mesa']
 const ASK = {
-  '🍗 Ver carta': '¿Me enseñas la carta?',
+  '🍽️ Ver carta': '¿Me enseñas la carta?',
   '📍 Ubicación': '¿Dónde estáis?',
   '🛵 Delivery': '¿Hacéis delivery?',
   '🕐 Horarios': '¿Qué horario tenéis?',
-  '❓ Una duda': '¿Tenéis opción picante?',
+  '❓ Una duda': '¿Aceptáis reservas para grupos?',
   '📅 Reservar mesa': 'Quiero reservar mesa',
 }
+const RICH_ASK = { ...ASK, '🍗 Ver carta': '¿Me enseñas la carta?', '❓ Una duda': '¿Tenéis opción picante?' }
 
 export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
   const [items, setItems] = useState([])
@@ -46,11 +49,22 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
   async function answer(pick) {
     await wait(350); await typing()
     if (!alive.current) return
-    if (pick === '🍗 Ver carta') bubble('Claro, esto es lo que más sale 🍗<div class="wa-row"><span>Pollo crujiente</span><b>9,90 €</b></div><div class="wa-row"><span>Alitas picantes</span><b>7,50 €</b></div><div class="wa-row"><span>Burger Rich</span><b>11,90 €</b></div><div class="wa-row"><span>Patatas</span><b>3,90 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">precios de ejemplo</span>', 'bot')
-    else if (pick === '📍 Ubicación') bubble(`Estamos aquí 📍<br><b>${restaurant.name}</b> · zona centro <span class="wa-small">(ejemplo demo)</span><br><span class="wa-linkbtn">🧭 Cómo llegar</span>`, 'bot')
-    else if (pick === '🛵 Delivery') bubble('Sí, pedimos a domicilio 🛵 Elige dónde:<div class="wa-deliv"><span class="wa-glovo">Glovo</span><span class="wa-uber">Uber Eats</span></div>', 'bot')
-    else if (pick === '🕐 Horarios') bubble('Abrimos <b>24 horas</b> 🕐 <span class="wa-small">(ejemplo demo)</span><br>Ahora mismo estamos abiertos.', 'bot')
-    else if (pick === '❓ Una duda') bubble('Sí 🌶️ Puedes pedirlo suave, picante o muy picante. Tú eliges al pedir.', 'bot')
+    const maibacht = isMaibachtDemo(restaurant)
+    if (pick.endsWith('Ver carta')) bubble(maibacht
+      ? 'Claro, esta es la carta de ejemplo 🍽️<div class="wa-row"><span>Entrante de la casa</span><b>12,50 €</b></div><div class="wa-row"><span>Principal signature</span><b>24,00 €</b></div><div class="wa-row"><span>Pescado del día</span><b>22,00 €</b></div><div class="wa-row"><span>Postre de la casa</span><b>8,00 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">platos y precios de ejemplo</span>'
+      : 'Claro, esto es lo que más sale 🍗<div class="wa-row"><span>Pollo crujiente</span><b>9,90 €</b></div><div class="wa-row"><span>Alitas picantes</span><b>7,50 €</b></div><div class="wa-row"><span>Burger Rich</span><b>11,90 €</b></div><div class="wa-row"><span>Patatas</span><b>3,90 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">precios de ejemplo</span>', 'bot')
+    else if (pick === '📍 Ubicación') bubble(maibacht
+      ? `Estamos en Madrid 📍<br><b>${restaurant.name}</b> · Domingo Párraga 84B <span class="wa-small">(dirección a confirmar)</span><br><span class="wa-linkbtn">🧭 Cómo llegar</span>`
+      : `Estamos aquí 📍<br><b>${restaurant.name}</b> · zona centro <span class="wa-small">(ejemplo demo)</span><br><span class="wa-linkbtn">🧭 Cómo llegar</span>`, 'bot')
+    else if (pick === '🛵 Delivery') bubble(maibacht
+      ? 'El delivery se activa con vuestras plataformas 🛵 <span class="wa-small">(ejemplo demo, a confirmar)</span><div class="wa-deliv"><span class="wa-glovo">Glovo</span><span class="wa-uber">Uber Eats</span></div>'
+      : 'Sí, pedimos a domicilio 🛵 Elige dónde:<div class="wa-deliv"><span class="wa-glovo">Glovo</span><span class="wa-uber">Uber Eats</span></div>', 'bot')
+    else if (pick === '🕐 Horarios') bubble(maibacht
+      ? 'Horario de ejemplo 🕐 <b>13:00–16:00 · 20:00–23:30</b> <span class="wa-small">(a completar con el real)</span>'
+      : 'Abrimos <b>24 horas</b> 🕐 <span class="wa-small">(ejemplo demo)</span><br>Ahora mismo estamos abiertos.', 'bot')
+    else if (pick === '❓ Una duda') bubble(maibacht
+      ? 'Sí, para grupos os lo dejamos reservado por aquí mismo. Dime día, hora y cuántos sois.'
+      : 'Sí 🌶️ Puedes pedirlo suave, picante o muy picante. Tú eliges al pedir.', 'bot')
   }
 
   async function reserve() {
@@ -71,7 +85,7 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
     bubble(`Hola, tu mesa es hoy a las <b>${hour}</b>. ¿Sigue en pie?`, 'bot')
     await chips(['Sí, confirmo', 'No puedo ir'], o => bubble(o, 'me'))
     await wait(350); await typing()
-    bubble('Perfecto, te esperamos 🍗', 'bot')
+    bubble(isMaibachtDemo(restaurant) ? 'Perfecto, te esperamos ✨' : 'Perfecto, te esperamos 🍗', 'bot')
     await wait(1000)
     divider('⭐ Después de la visita · reseña automática')
     await typing()
@@ -87,12 +101,12 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
     if (!alive.current) return
     if (first) {
       await typing()
-      bubble(`¡Hola! Soy el WhatsApp de <b>${restaurant.name}</b> 🍗 ¿En qué te ayudo?`, 'bot')
+      bubble(isMaibachtDemo(restaurant) ? `Hola, soy el asistente de <b>${restaurant.name}</b>. Carta, ubicación, delivery y reservas. ¿En qué te ayudo?` : `¡Hola! Soy el WhatsApp de <b>${restaurant.name}</b> 🍗 ¿En qué te ayudo?`, 'bot')
     } else {
       await wait(500)
       bubble('¿Algo más?', 'bot')
     }
-    const pick = await chips(MENU, o => bubble(ASK[o], 'me'))
+    const pick = await chips(isMaibachtDemo(restaurant) ? MENU : RICH_MENU, o => bubble((isMaibachtDemo(restaurant) ? ASK : RICH_ASK)[o], 'me'))
     if (pick === '📅 Reservar mesa') { await reserve(); return }
     await answer(pick)
     await menu(false)

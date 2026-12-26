@@ -67,3 +67,24 @@
 /* Rich Chicken demo cover: keep logo and chicken centred, light shade so food stays visible. */
 .restaurant-entry-hero.rich-chicken-demo .restaurant-entry-photo{object-position:center 45%}
 .restaurant-entry-hero.rich-chicken-demo .restaurant-entry-shade{background:linear-gradient(180deg,#16140f10 55%,#16140f59 100%)}
+
+/* Maibacht Kitchen demo: premium negro/dorado, solo esta demo. */
+.restaurant-entry.maibacht-demo{background:#0a0906}
+.restaurant-entry.maibacht-demo .restaurant-entry-card{background:#0d0c09;border:1px solid #c9a22766}
+.restaurant-entry.maibacht-demo .restaurant-entry-hero{background:radial-gradient(ellipse at 50% 0%,#c9a22738,transparent 65%),linear-gradient(180deg,#241c0d,#0d0c09 75%);align-items:center;justify-content:center;text-align:center}
+.restaurant-entry.maibacht-demo .restaurant-entry-shade{display:none}
+.restaurant-entry.maibacht-demo .restaurant-entry-identity{display:flex;flex-direction:column;align-items:center}
+.maibacht-monogram{width:64px;height:64px;border:1.5px solid #c9a227;border-radius:50%;display:grid;place-items:center;font:700 30px/1 Georgia,serif;color:#e8cf8a;margin-bottom:18px}
+.maibacht-name{font:700 clamp(30px,3.4vw,44px)/1.12 Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#f3e5bb;margin:0;text-shadow:none}
+.maibacht-eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:#c9a227;margin:16px 0 0}
+.restaurant-entry.maibacht-demo .restaurant-entry-description{color:#d8cdb2;text-align:center}
+.maibacht-demo-pill{margin-top:20px;padding:7px 16px;border:1px solid #c9a227;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8cf8a}
+.restaurant-entry.maibacht-demo .restaurant-entry-content{background:#0d0c09}
+.restaurant-entry.maibacht-demo .restaurant-entry-action.primary,.restaurant-entry.maibacht-demo .restaurant-entry-action.secondary{background:linear-gradient(135deg,#dcb84a,#c9a227);color:#171204;box-shadow:0 12px 26px #c9a22733}
+.restaurant-entry.maibacht-demo .restaurant-entry-action-icon{background:#1712041f;color:#171204}
+.restaurant-entry.maibacht-demo .restaurant-entry-action>svg{background:#1712041f;color:#171204}
+.maibacht-example-note{margin:22px 0 0;text-align:center;font-size:13px;line-height:1.6;color:#a99e83}
+.restaurant-entry.maibacht-demo .restaurant-entry-footer{color:#8a7f63}
+.restaurant-entry.maibacht-demo .restaurant-entry-footer strong{color:#c9a227}
+@media(max-width:767px){.restaurant-entry.maibacht-demo{background:#0d0c09}.restaurant-entry.maibacht-demo .restaurant-entry-card{border:0}.restaurant-entry.maibacht-demo .restaurant-entry-hero{height:auto;min-height:42svh;max-height:none;padding:44px 22px 36px}.restaurant-entry.maibacht-demo .restaurant-entry-content{border-radius:0;margin-top:0}.maibacht-name{font-size:32px}}
+@media(max-width:767px){.restaurant-entry.maibacht-demo .restaurant-entry-card{grid-template-rows:auto 1fr}}

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 
 export const RICH_CHICKEN_DEMO_SLUG = 'demo-rich-chicken-mxzvokmj'
 export const RICH_CHICKEN_SHARE_VERSION = 'flames-square-1080-v1'
+export const MAIBACHT_DEMO_SLUG = 'demo-maibacht-kitchen'
 
 export function safeImage(value) {
   try {
@@ -34,6 +35,12 @@ export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_
     const url = new URL('/api/restaurant-share-image', origin)
     url.searchParams.set('slug', restaurant.slug)
     url.searchParams.set('v', RICH_CHICKEN_SHARE_VERSION)
+    return { url: url.href, landscape: true }
+  }
+  if (restaurant?.slug === MAIBACHT_DEMO_SLUG) {
+    const url = new URL('/api/restaurant-share-image', origin)
+    url.searchParams.set('slug', restaurant.slug)
+    url.searchParams.set('v', 'maibacht-v1')
     return { url: url.href, landscape: true }
   }
   const cover = restaurantCover(restaurant)

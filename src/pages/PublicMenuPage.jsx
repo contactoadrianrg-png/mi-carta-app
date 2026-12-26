@@ -10,6 +10,7 @@ import { normalizeDailyMenu } from '../lib/dailyMenu'
 import './PublicMenuPage.css'
 import { normalizeMenuSlides } from '../lib/menuSlides'
 import { RICH_CHICKEN_BANNER, isRichChickenDemo } from '../lib/richChickenDemo'
+import { MAIBACHT_CATEGORIES, MAIBACHT_DEMO_SLUG, MAIBACHT_DISHES, MAIBACHT_RESTAURANT } from '../lib/maibachtDemo'
 import CategoryTabs from '../components/menu/CategoryTabs'
 import DishGridCard from '../components/menu/DishGridCard'
 import { LayoutList, PanelsTopLeft, UtensilsCrossed } from 'lucide-react'
@@ -66,6 +67,12 @@ export default function PublicMenuPage() {
 
     async function refresh() {
       const version = ++requestVersion
+      // Demo Maibacht: carta de ejemplo desde el código, sin Supabase.
+      if (slug === MAIBACHT_DEMO_SLUG) {
+        setRestaurant(MAIBACHT_RESTAURANT); setCategories(MAIBACHT_CATEGORIES); setDishes(MAIBACHT_DISHES)
+        setNotFound(false); setLoadError(false); setLoading(false)
+        return
+      }
       try {
         const data = await loadPublicMenu(supabase, slug)
         if (!alive || version !== requestVersion) return

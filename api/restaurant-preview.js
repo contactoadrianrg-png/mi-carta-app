@@ -21,7 +21,7 @@ export function previewHtml({ restaurant, canonical, origin, section, themeColor
   return '<!doctype html><html lang="es"><head><meta charset="UTF-8" />' +
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />' +
     '<title>' + escapeHtml(title) + '</title>' +
-    nameMeta('description', description) + nameMeta('theme-color', !section && restaurant?.slug === 'demo-rich-chicken-mxzvokmj' ? '#16110e' : !section && /^#[0-9a-f]{6}$/i.test(themeColor || '') ? themeColor : '#fffdf9') +   nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
+    nameMeta('description', description) + nameMeta('theme-color', !section && ['demo-rich-chicken-mxzvokmj','demo-maibacht-kitchen'].includes(restaurant?.slug) ? '#0d0c09' : !section && /^#[0-9a-f]{6}$/i.test(themeColor || '') ? themeColor : '#fffdf9') +   nameMeta('apple-mobile-web-app-status-bar-style', 'black-translucent') + '<link rel="canonical" href="' + escapeHtml(canonical) + '" />' +
     meta('og:type', 'website') + meta('og:locale', 'es_ES') + meta('og:site_name', name) +
     meta('og:title', title) + meta('og:description', description) + meta('og:image', image) +
     meta('og:image:secure_url', image) +
@@ -84,8 +84,10 @@ export default async function handler(req, res) {
     if (!response.ok) throw new Error('Restaurant lookup failed: ' + response.status)
     const [row] = await response.json()
     if (row && row.active !== false) restaurant = row
+    else if (slug === 'demo-maibacht-kitchen') restaurant = { slug, name: 'Maibacht Kitchen', description: 'Donde el lujo se convierte en experiencia', active: true }
     else status = 404
   } catch (error) {
+    if (slug === 'demo-maibacht-kitchen') restaurant = { slug, name: 'Maibacht Kitchen', description: 'Donde el lujo se convierte en experiencia', active: true }
     console.warn('Restaurant preview lookup:', error?.message || 'Unknown error')
     // Don't expose credentials, database errors, or private information in previews.
     status = 503
