@@ -102,8 +102,17 @@ export default function PublicMenuPage() {
 
   useEffect(() => {
     applyTheme(restaurant?.theme ?? 'default')
-    return () => applyTheme('default')
-  }, [restaurant?.theme])
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const previousColor = meta?.getAttribute('content')
+    const background = restaurant?.theme && restaurant.theme !== 'default'
+      ? getVisualTheme(restaurant.theme).bg
+      : getTheme(restaurant?.color_theme).bg
+    if (meta) meta.setAttribute('content', background)
+    return () => {
+      applyTheme('default')
+      if (meta && previousColor !== null) meta.setAttribute('content', previousColor)
+    }
+  }, [restaurant?.theme, restaurant?.color_theme])
 
   const handleDishClick = useCallback((dish) => {
     openScreen({ daily: false, dishId: dish.id })
