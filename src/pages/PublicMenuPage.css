@@ -539,3 +539,6 @@
 .messa-dish-detail-hero{height:auto;flex:1 1 auto;min-height:0}
 .messa-dish-detail-content{flex:0 1 auto;max-height:45%;min-height:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
 @media(max-width:680px){.messa-dish-detail-hero{height:auto;min-height:0}}
+
+/* Mantener el color de la carta en el fondo visible del navegador. */
+html:has(.messa-public-menu),body:has(.messa-public-menu){background-color:var(--color-bg,#fff)}
