@@ -96,3 +96,8 @@
 .maibacht-showcase .restaurant-entry-platforms a{min-height:50px;padding:8px 10px}
 .maibacht-showcase .restaurant-entry-wordmark.glovo{font-size:23px}
 .maibacht-showcase .restaurant-entry-wordmark.uber-eats,.maibacht-showcase .restaurant-entry-wordmark.just-eat{font-size:19px}
+
+/* Extender el fondo de Maibacht hasta los bordes disponibles del móvil. */
+html:has(.maibacht-showcase),body:has(.maibacht-showcase){background:#101d17}
+.maibacht-showcase .restaurant-entry-card{background:#101d17}
+@media(max-width:767px){.maibacht-showcase{min-height:100vh;min-height:100dvh;background:#101d17}.maibacht-showcase .restaurant-entry-card{min-height:100vh;min-height:100dvh}.maibacht-showcase .restaurant-entry-content{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
