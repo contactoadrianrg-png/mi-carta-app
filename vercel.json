@@ -34,10 +34,7 @@
       "includeFiles": "dist/index.html"
     },
     "api/restaurant-share-image.js": {
-      "includeFiles": [
-        "public/rich-chicken-banner.svg",
-        "public/maibacht-demo-share.svg"
-      ]
+      "includeFiles": "public/{rich-chicken-banner,maibacht-demo-share}.svg"
     }
   }
 }
