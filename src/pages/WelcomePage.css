@@ -84,3 +84,15 @@
 .maibacht-showcase .restaurant-entry-delivery h2,.maibacht-showcase .restaurant-entry-footer strong{color:#e4c47f}
 .maibacht-showcase .restaurant-entry-footer{color:#c6c8bc}
 .maibacht-showcase .restaurant-entry-footer>span:first-child,.maibacht-showcase .restaurant-entry-footer>span:last-child{background:#e4c47f38}
+
+/* Botones compactos para la demostración de Maibacht. */
+.maibacht-showcase .restaurant-entry-actions{gap:9px}
+.maibacht-showcase .restaurant-entry-action{min-height:50px;padding:8px 12px;gap:10px}
+.maibacht-showcase .restaurant-entry-action.primary{min-height:56px}
+.maibacht-showcase .restaurant-entry-action-icon{width:34px;height:34px;border-radius:10px}
+.maibacht-showcase .restaurant-entry-action strong{font-size:16px}
+.maibacht-showcase .restaurant-entry-action>svg{width:30px;height:30px;padding:6px}
+.maibacht-showcase .restaurant-entry-platforms{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.maibacht-showcase .restaurant-entry-platforms a{min-height:50px;padding:8px 10px}
+.maibacht-showcase .restaurant-entry-wordmark.glovo{font-size:23px}
+.maibacht-showcase .restaurant-entry-wordmark.uber-eats,.maibacht-showcase .restaurant-entry-wordmark.just-eat{font-size:19px}
