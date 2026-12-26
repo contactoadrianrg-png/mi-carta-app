@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 
 export const RICH_CHICKEN_DEMO_SLUG = 'demo-rich-chicken-mxzvokmj'
-export const RICH_CHICKEN_SHARE_VERSION = 'flames-square-1080-v1'
+export const RICH_CHICKEN_SHARE_VERSION = 'flames-og-1200x630-v1'
 
 export function safeImage(value) {
   try {
@@ -24,7 +24,7 @@ export function isPublicRestaurantImage(value, supabaseUrl = process.env.VITE_SU
 }
 
 export function imageVersion(url) {
-  return createHash('sha256').update(url + '|square1080').digest('hex').slice(0, 20)
+  return createHash('sha256').update(url + '|og1200x630').digest('hex').slice(0, 20)
 }
 
 export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_SUPABASE_URL }) {

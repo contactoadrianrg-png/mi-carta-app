@@ -3,8 +3,8 @@ import sharp from 'sharp'
 import { imageVersion, isPublicRestaurantImage, restaurantCover, RICH_CHICKEN_DEMO_SLUG, RICH_CHICKEN_SHARE_VERSION } from '../server/restaurant-share.js'
 
 const MAX_BYTES = 8 * 1024 * 1024
-const WIDTH = 1080
-const HEIGHT = 1080
+const WIDTH = 1200
+const HEIGHT = 630
 
 export async function landscapeJpeg(buffer) {
   const options = { limitInputPixels: 40_000_000, failOn: 'error' }
@@ -19,18 +19,20 @@ export async function landscapeJpeg(buffer) {
   return output
 }
 
-// Square 1080x1080 centre crop: keeps the banner safe zone
-// (logo, ABIERTO 24 HORAS and chicken) complete; only side flames crop.
-export async function squareCoverJpeg(buffer) {
+// Open Graph 1200x630 centre crop: full-bleed banner, logo and
+// safe zone centred; only the outer edges crop.
+export async function wideCoverJpeg(buffer) {
   const options = { limitInputPixels: 40_000_000, failOn: 'error' }
   const meta = await sharp(buffer, options).metadata()
   const width = meta.width || WIDTH
   const height = meta.height || HEIGHT
-  const side = Math.min(width, height)
-  const left = Math.max(0, Math.floor((width - side) / 2))
-  const top = Math.max(0, Math.floor((height - side) / 2))
+  const target = WIDTH / HEIGHT
+  const cropWidth = Math.min(width, Math.floor(height * target))
+  const cropHeight = Math.min(height, Math.floor(width / target))
+  const left = Math.max(0, Math.floor((width - cropWidth) / 2))
+  const top = Math.max(0, Math.floor((height - cropHeight) / 2))
   const card = sharp(buffer, options).rotate()
-    .extract({ left, top, width: side, height: side })
+    .extract({ left, top, width: cropWidth, height: cropHeight })
     .resize(WIDTH, HEIGHT)
   let output = await card.clone().jpeg({ quality: 82, mozjpeg: true }).toBuffer()
   if (output.length > 500_000) output = await card.jpeg({ quality: 65, mozjpeg: true }).toBuffer()
@@ -60,7 +62,7 @@ export default async function handler(req, res) {
   if (slug === RICH_CHICKEN_DEMO_SLUG) {
     try {
       const file = 'rich-chicken-banner.svg'
-      const image = await squareCoverJpeg(await demoBanner(req, file))
+      const image = await wideCoverJpeg(await demoBanner(req, file))
       const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION
       res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
       res.setHeader('Content-Type', 'image/jpeg')

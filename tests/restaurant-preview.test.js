@@ -26,14 +26,14 @@ test('adds restaurant metadata to the real Vite HTML without removing the app', 
 })
 
 import sharp from 'sharp'
-import { landscapeJpeg, squareCoverJpeg } from '../api/restaurant-share-image.js'
+import { landscapeJpeg, wideCoverJpeg } from '../api/restaurant-share-image.js'
 import { shareImage } from '../server/restaurant-share.js'
-test('creates a compact square JPEG from the existing cover', async () => {
+test('creates a compact 1200x630 JPEG from the existing cover', async () => {
   const original = await sharp({ create: { width: 900, height: 900, channels: 3, background: '#512211' } }).png().toBuffer()
   const output = await landscapeJpeg(original)
   const meta = await sharp(output).metadata()
-  assert.equal(meta.width, 1080)
-  assert.equal(meta.height, 1080)
+  assert.equal(meta.width, 1200)
+  assert.equal(meta.height, 630)
   assert.equal(meta.format, 'jpeg')
   assert.ok(output.length < 600_000)
 })
@@ -45,15 +45,23 @@ test('builds a versioned per-restaurant cover URL only for public project storag
   assert.equal(shareImage({ restaurant, origin, supabaseUrl: 'https://other.example' }).landscape, false)
 })
 
-test('Rich Chicken demo shares the flames banner square, not a database cover', async () => {
+test('Rich Chicken demo shares the flames banner 1200x630, not a database cover', async () => {
   const restaurant = { slug: 'demo-rich-chicken-mxzvokmj', name: 'Rich Chicken', welcome_image_url: 'https://db.example/storage/v1/object/public/covers/old.jpg' }
   const card = shareImage({ restaurant, origin, supabaseUrl: 'https://db.example' })
   assert.equal(card.landscape, true)
-  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-rich-chicken-mxzvokmj&v=flames-square-1080-v1/)
+  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-rich-chicken-mxzvokmj&v=flames-og-1200x630-v1/)
   const banner = await sharp({ create: { width: 1672, height: 941, channels: 3, background: '#1a0505' } }).png().toBuffer()
-  const output = await squareCoverJpeg(banner)
+  const output = await wideCoverJpeg(banner)
   const meta = await sharp(output).metadata()
-  assert.equal(meta.width, 1080)
-  assert.equal(meta.height, 1080)
+  assert.equal(meta.width, 1200)
+  assert.equal(meta.height, 630)
   assert.equal(meta.format, 'jpeg')
+})
+
+test('Open Graph declares 1200x630 with Rich Chicken title and description', () => {
+  const html = previewHtml({ restaurant: { slug: 'demo-rich-chicken-mxzvokmj', name: 'Otro nombre' }, canonical, origin })
+  assert.match(html, /og:title" content="Rich Chicken"/)
+  assert.match(html, /og:description" content="Carta, WhatsApp, ubicación y delivery en un solo enlace\."/)
+  assert.match(html, /og:image:width" content="1200"/)
+  assert.match(html, /og:image:height" content="630"/)
 })
