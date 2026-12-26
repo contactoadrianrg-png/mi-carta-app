@@ -534,3 +534,8 @@
 @media(max-width:380px){.messa-daily-card{gap:11px;padding:11px}.messa-daily-card-image{width:72px;height:100px}.messa-daily-card-copy>strong{font-size:18px}}
 .messa-view-toggle{position:fixed;z-index:30;right:14px;top:max(14px,env(safe-area-inset-top));display:flex;gap:3px;padding:4px;border:1px solid var(--menu-border);border-radius:14px;background:#ffffffe8;box-shadow:0 4px 16px #00000012;backdrop-filter:blur(10px)}.messa-view-toggle>a,.messa-view-toggle>span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--menu-text)}.messa-view-toggle .is-active{background:var(--menu-accent);color:#fff}
 
+
+/* La foto ocupa el espacio disponible y la ficha se adapta al texto. */
+.messa-dish-detail-hero{height:auto;flex:1 1 auto;min-height:0}
+.messa-dish-detail-content{flex:0 1 auto;max-height:45%;min-height:0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+@media(max-width:680px){.messa-dish-detail-hero{height:auto;min-height:0}}
