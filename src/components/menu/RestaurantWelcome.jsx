@@ -5,6 +5,7 @@ import { getTheme } from '../../lib/themes'
 import { accentOnWhite } from '../../lib/menuContrast'
 import { getDeliveryLinks } from '../../lib/deliveryLinks'
 import { RICH_CHICKEN_ACCENT, RICH_CHICKEN_COVER, isRichChickenDemo } from '../../lib/richChickenDemo'
+import WhatsAppSim from './WhatsAppSim'
 
 function reservationLink(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null }
@@ -32,6 +33,10 @@ function DeliveryWordmark({ platformKey, label }) {
 
 export default function RestaurantWelcome({ restaurant }) {
   const [failedImages, setFailedImages] = useState([])
+  // Messa Plus: solo restaurantes con simulación activa (hoy la demo Rich
+  // Chicken). ?wa=1 abre la simulación directa, para el mensaje de venta.
+  const whatsappSim = isRichChickenDemo(restaurant)
+  const [waOpen, setWaOpen] = useState(() => whatsappSim && new URLSearchParams(window.location.search).get('wa') === '1')
   const theme = getTheme(restaurant.color_theme)
   // Una sola familia de color: la identidad del restaurante manda en sus botones.
   const accent = isRichChickenDemo(restaurant) ? RICH_CHICKEN_ACCENT : theme.primary
@@ -55,7 +60,9 @@ export default function RestaurantWelcome({ restaurant }) {
         <nav className="restaurant-entry-actions" aria-label="Carta y reservas">
           <Link to={`/carta/${restaurant.slug}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
           {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong><ArrowUpRight size={20} /></a> : restaurant.slug === 'demo-rich-chicken-mxzvokmj' ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong></div>}
-          <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></a>
+          {whatsappSim
+            ? <button type="button" onClick={() => setWaOpen(true)} className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></button>
+            : <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></a>}
           <a href="https://www.google.com/maps/search/?api=1&query=Rich+Chicken+Vallecas+Madrid" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MapPin size={22} /></span><strong>Cómo llegar</strong><ArrowUpRight size={20} /></a>
         </nav>
         {deliveryLinks.length > 0 && <section className="restaurant-entry-delivery" aria-labelledby="restaurant-entry-delivery-title">
@@ -67,5 +74,6 @@ export default function RestaurantWelcome({ restaurant }) {
         <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
       </section>
     </article>
+    {waOpen && <WhatsAppSim restaurant={restaurant} coverImage={coverImage} onClose={() => setWaOpen(false)} />}
   </main>
 }
