@@ -95,10 +95,3 @@ test('common banner: Rich Chicken keeps flames cover with name only for screen r
   act(() => view.unmount())
 })
 
-test('common banner: Maibacht keeps real Drive logo identity', () => {
-  let view
-  act(() => { view = create(React.createElement(MemoryRouter, {}, React.createElement(Welcome, { restaurant: { name: 'Maibacht Kitchen', slug: 'demo-maibacht-kitchen', plan: 'pro', description: 'Donde el lujo se convierte en experiencia' } }))) })
-  assert.equal(view.root.find(node => node.props.className === 'maibacht-logo').props.src, '/maibacht-logo.svg')
-  assert.match(view.root.findByType('h1').props.className, /maibacht-name/)
-  act(() => view.unmount())
-})

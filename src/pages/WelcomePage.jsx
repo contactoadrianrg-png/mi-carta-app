@@ -3,7 +3,6 @@ import { useParams } from 'react-router-dom'
 import { UtensilsCrossed } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import RestaurantWelcome from '../components/menu/RestaurantWelcome'
-import { MAIBACHT_DEMO_SLUG, MAIBACHT_RESTAURANT } from '../lib/maibachtDemo'
 import './WelcomePage.css'
 
 export default function WelcomePage() {
@@ -13,8 +12,6 @@ export default function WelcomePage() {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    // Demo Maibacht: no está en Supabase, se sirve desde el código.
-    if (slug === MAIBACHT_DEMO_SLUG) { setRestaurant(MAIBACHT_RESTAURANT); setStatus('ready'); return }
     let alive = true
     setStatus('loading')
     supabase.from('restaurants').select('*').eq('slug', slug).maybeSingle()

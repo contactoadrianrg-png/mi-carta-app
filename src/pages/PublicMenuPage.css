@@ -534,13 +534,3 @@
 @media(max-width:380px){.messa-daily-card{gap:11px;padding:11px}.messa-daily-card-image{width:72px;height:100px}.messa-daily-card-copy>strong{font-size:18px}}
 .messa-view-toggle{position:fixed;z-index:30;right:14px;top:max(14px,env(safe-area-inset-top));display:flex;gap:3px;padding:4px;border:1px solid var(--menu-border);border-radius:14px;background:#ffffffe8;box-shadow:0 4px 16px #00000012;backdrop-filter:blur(10px)}.messa-view-toggle>a,.messa-view-toggle>span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--menu-text)}.messa-view-toggle .is-active{background:var(--menu-accent);color:#fff}
 
-/* Banner común dentro de la carta (demo Maibacht): mismo banner de la
-   página de enlace, a ancho de carta y sin la pantalla completa. */
-.messa-menu-banner-wrap.restaurant-entry{min-height:0;padding:16px 0 0;display:block;background:transparent;max-width:1120px;margin-inline:auto;padding-inline:24px}
-.messa-menu-banner-wrap .restaurant-entry-hero{border-radius:24px;height:300px;padding:28px}
-.messa-menu-delivery{max-width:1120px;margin-inline:auto;padding-inline:24px;border-top:0}
-@media(max-width:767px){
-  .messa-menu-banner-wrap.restaurant-entry{padding-inline:16px}
-  .messa-menu-banner-wrap .restaurant-entry-hero{height:30svh;max-height:30svh;border-radius:20px;padding:16px 22px 24px}
-  .messa-menu-delivery{padding-inline:16px}
-}

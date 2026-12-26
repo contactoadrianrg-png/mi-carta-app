@@ -68,26 +68,6 @@
 .restaurant-entry-hero.rich-chicken-demo .restaurant-entry-photo{object-position:center 45%}
 .restaurant-entry-hero.rich-chicken-demo .restaurant-entry-shade{background:linear-gradient(180deg,#16140f10 55%,#16140f59 100%)}
 
-/* Maibacht Kitchen demo: premium negro/dorado, solo esta demo. */
-.restaurant-entry.maibacht-demo{background:#071a12}
-.restaurant-entry.maibacht-demo .restaurant-entry-card{background:#0a2018;border:1px solid #c9a22766}
-.restaurant-entry.maibacht-demo .restaurant-entry-hero{background:radial-gradient(ellipse at 50% 0%,#c9a22738,transparent 65%),linear-gradient(180deg,#123527,#0a2018 75%);align-items:center;justify-content:center;text-align:center}
-.restaurant-entry.maibacht-demo .restaurant-entry-shade{display:none}
-.restaurant-entry.maibacht-demo .restaurant-entry-identity{display:flex;flex-direction:column;align-items:center}
-.maibacht-logo{width:104px;height:104px;object-fit:contain;margin-bottom:14px;filter:drop-shadow(0 6px 18px #00000066)}
-.maibacht-name{font:700 clamp(30px,3.4vw,44px)/1.12 Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#f3e5bb;margin:0;text-shadow:none}
-.maibacht-eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:#c9a227;margin:16px 0 0}
-.restaurant-entry.maibacht-demo .restaurant-entry-description{color:#d8cdb2;text-align:center}
-.maibacht-demo-pill{margin-top:20px;padding:7px 16px;border:1px solid #c9a227;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8cf8a}
-.restaurant-entry.maibacht-demo .restaurant-entry-content{background:#0a2018}
-.restaurant-entry.maibacht-demo .restaurant-entry-action.primary,.restaurant-entry.maibacht-demo .restaurant-entry-action.secondary{background:linear-gradient(135deg,#dcb84a,#c9a227);color:#171204;box-shadow:0 12px 26px #c9a22733}
-.restaurant-entry.maibacht-demo .restaurant-entry-action-icon{background:#1712041f;color:#171204}
-.restaurant-entry.maibacht-demo .restaurant-entry-action>svg{background:#1712041f;color:#171204}
-.maibacht-example-note{margin:22px 0 0;text-align:center;font-size:13px;line-height:1.6;color:#a99e83}
-.restaurant-entry.maibacht-demo .restaurant-entry-footer{color:#8a7f63}
-.restaurant-entry.maibacht-demo .restaurant-entry-footer strong{color:#c9a227}
-@media(max-width:767px){.restaurant-entry.maibacht-demo{background:#0a2018}.restaurant-entry.maibacht-demo .restaurant-entry-card{border:0}.restaurant-entry.maibacht-demo .restaurant-entry-hero{padding:16px 22px 32px}.restaurant-entry.maibacht-demo .restaurant-entry-content{border-radius:0;margin-top:0}.maibacht-logo{width:58px;height:58px;margin-bottom:6px}.maibacht-name{font-size:22px;line-height:1.1;white-space:nowrap}.maibacht-eyebrow{margin-top:8px;font-size:10px}.restaurant-entry.maibacht-demo .restaurant-entry-description{margin-top:6px}.maibacht-demo-pill{margin-top:10px;padding:4px 12px}}
-
 /* Banner común: mismo sitio y tamaño para todos; cada restaurante su
    foto, su logo/nombre y su color. Sin foto, banner de su color con
    logo o inicial y nombre, nunca hueco vacío. */

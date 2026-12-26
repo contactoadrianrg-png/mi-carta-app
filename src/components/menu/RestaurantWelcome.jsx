@@ -5,7 +5,6 @@ import { getTheme } from '../../lib/themes'
 import { accentOnWhite } from '../../lib/menuContrast'
 import { getDeliveryLinks } from '../../lib/deliveryLinks'
 import { RICH_CHICKEN_ACCENT, RICH_CHICKEN_COVER, isRichChickenDemo } from '../../lib/richChickenDemo'
-import { MAIBACHT_ACCENT, isMaibachtDemo } from '../../lib/maibachtDemo'
 import WhatsAppSim from './WhatsAppSim'
 import RestaurantBanner from './RestaurantBanner'
 
@@ -37,25 +36,24 @@ export default function RestaurantWelcome({ restaurant }) {
   const [failedImages, setFailedImages] = useState([])
   // Messa Plus: solo restaurantes con simulación activa (hoy la demo Rich
   // Chicken). ?wa=1 abre la simulación directa, para el mensaje de venta.
-  const maibacht = isMaibachtDemo(restaurant)
-  const whatsappSim = isRichChickenDemo(restaurant) || maibacht
+  const whatsappSim = isRichChickenDemo(restaurant)
   const [waOpen, setWaOpen] = useState(() => whatsappSim && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('wa') === '1')
   const theme = getTheme(restaurant.color_theme)
   // Una sola familia de color: la identidad del restaurante manda en sus botones.
-  const accent = isRichChickenDemo(restaurant) ? RICH_CHICKEN_ACCENT : maibacht ? MAIBACHT_ACCENT : theme.primary
-  const mapsQuery = maibacht ? 'Maibacht+Kitchen+Madrid' : 'Rich+Chicken+Vallecas+Madrid'
+  const accent = isRichChickenDemo(restaurant) ? RICH_CHICKEN_ACCENT : theme.primary
+  const mapsQuery = 'Rich+Chicken+Vallecas+Madrid'
   const coverImage = [isRichChickenDemo(restaurant) ? RICH_CHICKEN_COVER : null, restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
   const status = openingStatus(restaurant)
 
-  return <main className={`restaurant-entry ${maibacht ? 'maibacht-demo' : ''}`} style={{ '--entry-accent': maibacht ? accent : accentOnWhite(accent) }}>
+  return <main className="restaurant-entry" style={{ '--entry-accent': accentOnWhite(accent) }}>
     <article className="restaurant-entry-card">
       <RestaurantBanner
         restaurant={restaurant}
         coverImage={coverImage}
         status={status}
-        variant={maibacht ? 'maibacht' : isRichChickenDemo(restaurant) ? 'rich-chicken' : 'standard'}
+        variant={isRichChickenDemo(restaurant) ? 'rich-chicken' : 'standard'}
         onCoverError={() => setFailedImages(previous => [...previous, coverImage])}
       />
       <section className="restaurant-entry-content" aria-label="Acceso al restaurante">
@@ -63,11 +61,10 @@ export default function RestaurantWelcome({ restaurant }) {
           <Link to={`/carta/${restaurant.slug}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
           {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong><ArrowUpRight size={20} /></a> : whatsappSim ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong></div>}
           {whatsappSim
-            ? <button type="button" onClick={() => setWaOpen(true)} className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>{maibacht ? 'Hablar por WhatsApp' : 'Pedir por WhatsApp'}</strong><ArrowUpRight size={20} /></button>
+            ? <button type="button" onClick={() => setWaOpen(true)} className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></button>
             : <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></a>}
           <a href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MapPin size={22} /></span><strong>Cómo llegar</strong><ArrowUpRight size={20} /></a>
         </nav>
-        {maibacht && <p className="maibacht-example-note">Carta, horarios y teléfono de ejemplo,<br />a completar con datos reales.</p>}
         {deliveryLinks.length > 0 && <section className="restaurant-entry-delivery" aria-labelledby="restaurant-entry-delivery-title">
           <h2 id="restaurant-entry-delivery-title">Pide a domicilio</h2>
           <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">

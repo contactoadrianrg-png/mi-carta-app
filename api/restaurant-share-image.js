@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
-import { imageVersion, isPublicRestaurantImage, restaurantCover, RICH_CHICKEN_DEMO_SLUG, RICH_CHICKEN_SHARE_VERSION, MAIBACHT_DEMO_SLUG } from '../server/restaurant-share.js'
+import { imageVersion, isPublicRestaurantImage, restaurantCover, RICH_CHICKEN_DEMO_SLUG, RICH_CHICKEN_SHARE_VERSION } from '../server/restaurant-share.js'
 
 const MAX_BYTES = 8 * 1024 * 1024
 const WIDTH = 1080
@@ -57,11 +57,11 @@ export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end()
   const slug = typeof req.query.slug === 'string' ? req.query.slug : ''
   if (!/^[a-z0-9][a-z0-9_-]{0,149}$/i.test(slug)) return res.status(400).end()
-  if (slug === RICH_CHICKEN_DEMO_SLUG || slug === MAIBACHT_DEMO_SLUG) {
+  if (slug === RICH_CHICKEN_DEMO_SLUG) {
     try {
-      const file = slug === MAIBACHT_DEMO_SLUG ? 'maibacht-demo-share.svg' : 'rich-chicken-banner.svg'
+      const file = 'rich-chicken-banner.svg'
       const image = await squareCoverJpeg(await demoBanner(req, file))
-      const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION || req.query.v === 'maibacht-v3'
+      const versioned = req.query.v === RICH_CHICKEN_SHARE_VERSION
       res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
       res.setHeader('Content-Type', 'image/jpeg')
       res.setHeader('Content-Length', String(image.length))
