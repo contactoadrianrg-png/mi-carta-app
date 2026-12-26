@@ -101,3 +101,11 @@
 html:has(.maibacht-showcase),body:has(.maibacht-showcase){background:#101d17}
 .maibacht-showcase .restaurant-entry-card{background:#101d17}
 @media(max-width:767px){.maibacht-showcase{min-height:100vh;min-height:100dvh;background:#101d17}.maibacht-showcase .restaurant-entry-card{min-height:100vh;min-height:100dvh}.maibacht-showcase .restaurant-entry-content{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+
+/* Una portada más alta para la demostración de Maibacht en móvil. */
+@media(max-width:767px){
+  .maibacht-showcase .restaurant-entry-card{grid-template-rows:42svh 1fr}
+  .maibacht-showcase .restaurant-banner{height:42svh;max-height:42svh;background:#07120e}
+  .maibacht-showcase .restaurant-banner.branded-cover .restaurant-entry-photo{object-fit:contain;object-position:center}
+  .maibacht-showcase .restaurant-banner.branded-cover .restaurant-entry-shade{background:linear-gradient(180deg,transparent 70%,#07120e55 100%)}
+}
