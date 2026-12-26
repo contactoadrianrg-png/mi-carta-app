@@ -15,6 +15,10 @@ export const MAIBACHT_RESTAURANT = {
   color_theme: null,
   theme: 'default',
   logo_url: '/maibacht-logo.svg',
+  // Botones de delivery de ejemplo para la demo (igual plantilla que el
+  // resto); a sustituir por sus enlaces reales de cada plataforma.
+  delivery_glovo_url: 'https://glovoapp.com/',
+  delivery_uber_eats_url: 'https://www.ubereats.com/',
 }
 
 // Carta de ejemplo para enseñar la demo; no son platos ni precios reales.

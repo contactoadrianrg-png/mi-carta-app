@@ -10,7 +10,9 @@ import { normalizeDailyMenu } from '../lib/dailyMenu'
 import './PublicMenuPage.css'
 import { normalizeMenuSlides } from '../lib/menuSlides'
 import { RICH_CHICKEN_BANNER, isRichChickenDemo } from '../lib/richChickenDemo'
-import { MAIBACHT_CATEGORIES, MAIBACHT_DEMO_SLUG, MAIBACHT_DISHES, MAIBACHT_RESTAURANT } from '../lib/maibachtDemo'
+import { MAIBACHT_CATEGORIES, MAIBACHT_DEMO_SLUG, MAIBACHT_DISHES, MAIBACHT_RESTAURANT, isMaibachtDemo } from '../lib/maibachtDemo'
+import RestaurantBanner from '../components/menu/RestaurantBanner'
+import { getDeliveryLinks } from '../lib/deliveryLinks'
 import CategoryTabs from '../components/menu/CategoryTabs'
 import DishGridCard from '../components/menu/DishGridCard'
 import { LayoutList, PanelsTopLeft, UtensilsCrossed } from 'lucide-react'
@@ -211,7 +213,28 @@ export default function PublicMenuPage() {
         <Link to={`/carta/${slug}/descubre${activeCategory ? `?category=${encodeURIComponent(activeCategory)}` : ''}`} title="Vista feed" aria-label="Cambiar a vista feed"><PanelsTopLeft size={19} /></Link>
       </nav>
       <RestaurantHeader restaurant={restaurant} theme={theme} favoriteCount={planDishes.filter(dish => favorites.includes(dish.id)).length} showFavorites={showFavorites} onToggleFavorites={() => openScreen({ category: null, favorites: !showFavorites, dishId: null, daily: false })} />
+      {/* Banner común también en la carta: mismo banner de la página de
+          enlace, con su logo real. Hoy la demo Maibacht; el resto sigue
+          con sus slides/banner de siempre. */}
+      {!showFavorites && isMaibachtDemo(restaurant) && (
+        <div className="restaurant-entry maibacht-demo messa-menu-banner-wrap">
+          <RestaurantBanner restaurant={restaurant} variant="maibacht" />
+        </div>
+      )}
       {!showFavorites && <MenuHighlights slides={slides} />}
+      {/* Botones de delivery en la carta, igual plantilla que en la
+          página de enlace: botón completo en el color de la plataforma. */}
+      {isMaibachtDemo(restaurant) && getDeliveryLinks(restaurant).length > 0 && (
+        <section className="restaurant-entry-delivery messa-menu-delivery" aria-labelledby="messa-menu-delivery-title">
+          <h2 id="messa-menu-delivery-title">Pide a domicilio</h2>
+          <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">
+            {getDeliveryLinks(restaurant).map(({ key, label, href }) => {
+              const brand = key === 'delivery_glovo_url' ? 'glovo' : key === 'delivery_uber_eats_url' ? 'uber-eats' : key === 'delivery_just_eat_url' ? 'just-eat' : 'custom'
+              return <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={`restaurant-entry-platform ${brand}`} aria-label={`Pedir en ${label} (se abre en otra pestaña)`}><span className={`restaurant-entry-wordmark ${brand}`} aria-hidden="true">{label}</span></a>
+            })}
+          </nav>
+        </section>
+      )}
       <div className="messa-menu-categories"><CategoryTabs categories={topCats} activeId={activeTab} onChange={setActiveCategory} theme={theme} onOpenDailyMenu={dailyMenu?.enabled ? openDailyMenu : undefined} dailyMenuOpen={showDailyMenu} /></div>
       <main className="messa-menu-main">
         {featured.length > 0 && <section className="messa-featured-section" aria-labelledby="featured-heading"><div className="messa-menu-section-heading"><div><p>LOS IMPRESCINDIBLES</p><h2 id="featured-heading">Platos destacados</h2></div></div><div className="messa-dishes-grid">{featured.map(dish => <DishGridCard key={dish.id} dish={dish} onClick={() => handleDishClick(dish)} theme={theme} isFavorite={favorites.includes(dish.id)} />)}</div></section>}
