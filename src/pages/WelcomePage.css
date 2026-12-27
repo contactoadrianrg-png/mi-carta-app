@@ -109,3 +109,23 @@ html:has(.maibacht-showcase),body:has(.maibacht-showcase){background:#101d17}
   .maibacht-showcase .restaurant-banner.branded-cover .restaurant-entry-photo{object-fit:contain;object-position:center}
   .maibacht-showcase .restaurant-banner.branded-cover .restaurant-entry-shade{background:linear-gradient(180deg,transparent 70%,#07120e55 100%)}
 }
+
+/* Reseñas sutiles/elegantes, dentro de la página: línea fina bajo el
+   banner y una reseña breve bajo los botones. Solo con datos configurados. */
+.restaurant-reviews-line{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 18px;color:#8a8174;font-size:13.5px}
+.restaurant-reviews-line::before,.restaurant-reviews-line::after{content:"";flex:1;max-width:72px;height:1px;background:#e8e1d6}
+.restaurant-reviews-stars{color:#e8a13a;font-size:13px;letter-spacing:2px;line-height:1}
+.restaurant-reviews-stars-empty{color:#e3ddd2}
+.restaurant-reviews-quote{position:relative;text-align:center;padding:22px 12px 4px;margin-top:22px;border-top:1px solid #eee9df}
+.restaurant-reviews-quote blockquote{margin:12px auto 0;max-width:420px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;line-height:1.5;color:#4a453c}
+.restaurant-reviews-author{margin:10px 0 0;color:#9a9284;font-size:13px}
+.restaurant-reviews-example{position:absolute;top:10px;right:2px;color:#c4bcb0;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.restaurant-reviews-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.restaurant-reviews-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ddd6ca;cursor:pointer}
+.restaurant-reviews-dots button.active{background:var(--entry-accent)}
+.maibacht-showcase .restaurant-reviews-line{color:#c6c8bc}
+.maibacht-showcase .restaurant-reviews-line::before,.maibacht-showcase .restaurant-reviews-line::after{background:#e4c47f38}
+.maibacht-showcase .restaurant-reviews-quote{border-color:#e4c47f38}
+.maibacht-showcase .restaurant-reviews-quote blockquote{color:#f0ead6}
+.maibacht-showcase .restaurant-reviews-author{color:#c6c8bc}
+@media(max-width:767px){.restaurant-reviews-line{margin-bottom:14px}.restaurant-reviews-quote{padding-top:18px;margin-top:18px}.restaurant-reviews-quote blockquote{font-size:17px}}

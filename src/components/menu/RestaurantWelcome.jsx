@@ -5,6 +5,9 @@ import { getTheme } from '../../lib/themes'
 import { accentOnWhite } from '../../lib/menuContrast'
 import { getDeliveryLinks } from '../../lib/deliveryLinks'
 import { isShowcase, publicSlug } from '../../lib/demoRoutes.js'
+import { RICH_CHICKEN_REVIEWS } from '../../lib/richChickenDemo'
+import { getReviews } from '../../lib/reviews'
+import { ReviewsQuote, ReviewsSummaryLine } from './RestaurantReviews'
 import WhatsAppSim from './WhatsAppSim'
 import RestaurantBanner from './RestaurantBanner'
 
@@ -46,6 +49,8 @@ export default function RestaurantWelcome({ restaurant }) {
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
   const status = openingStatus(restaurant)
+  // Reseñas sutiles: solo con datos configurados (demo: ejemplo marcado).
+  const reviews = getReviews(restaurant, whatsappSim ? RICH_CHICKEN_REVIEWS : null)
 
   return <main className={maibacht ? 'restaurant-entry maibacht-showcase' : 'restaurant-entry'} style={{ '--entry-accent': accentOnWhite(accent) }}>
     <article className="restaurant-entry-card">
@@ -57,6 +62,7 @@ export default function RestaurantWelcome({ restaurant }) {
         onCoverError={() => setFailedImages(previous => [...previous, coverImage])}
       />
       <section className="restaurant-entry-content" aria-label="Acceso al restaurante">
+        <ReviewsSummaryLine reviews={reviews} />
         <nav className="restaurant-entry-actions" aria-label="Carta y reservas">
           <Link to={`/carta/${publicSlug(restaurant.slug)}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
           {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong><ArrowUpRight size={20} /></a> : whatsappSim ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong></div>}
@@ -71,6 +77,7 @@ export default function RestaurantWelcome({ restaurant }) {
             {deliveryLinks.map(({ key, label, href }) => <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={`restaurant-entry-platform ${deliveryBrand(key)}`} aria-label={`Pedir en ${label} (se abre en otra pestaña)`}><DeliveryWordmark platformKey={key} label={label} /></a>)}
           </nav>
         </section>}
+        <ReviewsQuote reviews={reviews} />
         <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
       </section>
     </article>
