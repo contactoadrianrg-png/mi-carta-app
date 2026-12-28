@@ -72,13 +72,14 @@ test('Open Graph declares 1200x630 with the current demo title and description',
   assert.match(html, /og:image:height" content="630"/)
 })
 
-test('Maibacht usa banner sin platos y ubicación Domingo Párraga', async () => {
+test('Maibacht usa banner sin platos y ubicación solo en Cómo llegar', async () => {
   const { readFileSync, existsSync } = await import('node:fs')
   const welcome = readFileSync(new URL('../src/components/menu/RestaurantWelcome.jsx', import.meta.url), 'utf8')
   const routes = readFileSync(new URL('../src/lib/demoRoutes.js', import.meta.url), 'utf8')
   assert.equal(existsSync(new URL('../public/maibacht-banner-sin-platos.svg', import.meta.url)), true)
   assert.match(routes, /Calle de Domingo Párraga 84B, San Andrés, 28021 Madrid/)
   assert.match(welcome, /MAIBACHT_BANNER/)
-  assert.match(welcome, /restaurant-entry-location/)
+  assert.doesNotMatch(welcome, /restaurant-entry-location|MAIBACHT_ADDRESS/)
+  assert.match(welcome, /Cómo llegar/)
   assert.match(welcome, /MAIBACHT_MAPS_QUERY/)
 })
