@@ -7,7 +7,7 @@ import { getDeliveryLinks } from '../../lib/deliveryLinks'
 import { isShowcase, publicSlug } from '../../lib/demoRoutes.js'
 import { RICH_CHICKEN_REVIEWS } from '../../lib/richChickenDemo'
 import { getReviews } from '../../lib/reviews'
-import { ReviewsQuote, ReviewsSummaryLine } from './RestaurantReviews'
+import { ReviewsQuote } from './RestaurantReviews'
 import WhatsAppSim from './WhatsAppSim'
 import RestaurantBanner from './RestaurantBanner'
 
@@ -62,7 +62,6 @@ export default function RestaurantWelcome({ restaurant }) {
         onCoverError={() => setFailedImages(previous => [...previous, coverImage])}
       />
       <section className="restaurant-entry-content" aria-label="Acceso al restaurante">
-        <ReviewsSummaryLine reviews={reviews} />
         <nav className="restaurant-entry-actions" aria-label="Carta y reservas">
           <Link to={`/carta/${publicSlug(restaurant.slug)}/menu`} className="restaurant-entry-action primary"><span className="restaurant-entry-action-icon"><UtensilsCrossed size={22} /></span><strong>Ver la carta</strong><ArrowUpRight size={20} /></Link>
           {reservation ? <a href={reservation} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong><ArrowUpRight size={20} /></a> : whatsappSim ? null : <div className="restaurant-entry-action unavailable" aria-disabled="true"><span className="restaurant-entry-action-icon"><CalendarDays size={22} /></span><strong>Reservar mesa</strong></div>}
@@ -78,7 +77,7 @@ export default function RestaurantWelcome({ restaurant }) {
           </nav>
         </section>}
         <ReviewsQuote reviews={reviews} />
-        <footer className="restaurant-entry-footer"><span /> <span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span> <span /></footer>
+        <footer className="restaurant-entry-footer"><span>Hecho con <strong>Messa</strong> · Tu restaurante en un solo enlace</span></footer>
       </section>
     </article>
     {waOpen && <WhatsAppSim restaurant={restaurant} coverImage={coverImage} onClose={() => setWaOpen(false)} />}

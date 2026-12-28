@@ -8,14 +8,6 @@ function Stars({ rating = 5, label }) {
   </span>
 }
 
-export function ReviewsSummaryLine({ reviews }) {
-  if (!reviews?.rating) return null
-  return <p className="restaurant-reviews-line">
-    <Stars rating={reviews.rating} />
-    <span>{formatRating(reviews.rating)}{reviews.count ? ` · ${reviews.count} reseñas` : ''}</span>
-  </p>
-}
-
 export function ReviewsQuote({ reviews }) {
   const items = reviews?.items || []
   const [index, setIndex] = useState(0)
