@@ -49,7 +49,7 @@ test('Maibacht demo shares the configured cover at 1200x630', async () => {
   const restaurant = { slug: 'demo-rich-chicken-mxzvokmj', name: 'Maibacht Kitchen', welcome_image_url: 'https://db.example/storage/v1/object/public/covers/mk.webp' }
   const card = shareImage({ restaurant, origin, supabaseUrl: 'https://db.example' })
   assert.equal(card.landscape, true)
-  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-maibacht-kitchen-mxzvokmj&v=maibacht-sin-platos-v1/)
+  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-maibacht-kitchen-mxzvokmj&v=maibacht-sin-platos-v2/)
   const banner = await sharp({ create: { width: 1672, height: 941, channels: 3, background: '#1a0505' } }).png().toBuffer()
   const output = await wideCoverJpeg(banner)
   const meta = await sharp(output).metadata()

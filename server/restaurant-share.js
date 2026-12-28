@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 
 import { publicSlug, isShowcase } from '../src/lib/demoRoutes.js'
 
-export const MAIBACHT_SHARE_VERSION = 'maibacht-sin-platos-v1'
+export const MAIBACHT_SHARE_VERSION = 'maibacht-sin-platos-v2'
 
 export function safeImage(value) {
   try {
