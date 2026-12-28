@@ -121,3 +121,8 @@ html:has(.maibacht-showcase),body:has(.maibacht-showcase){background:#101d17}
 .maibacht-showcase .restaurant-reviews-quote blockquote{color:#f0ead6}
 .maibacht-showcase .restaurant-reviews-author{color:#c6c8bc}
 @media(max-width:767px){.restaurant-reviews-quote{padding-top:18px;margin-top:18px}.restaurant-reviews-quote blockquote{font-size:17px}}
+
+.restaurant-entry-location{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px 8px 0;color:#6f675c;font-size:13.5px;line-height:1.45;text-align:center;text-decoration:none}
+.restaurant-entry-location svg{flex-shrink:0;color:var(--entry-accent)}
+.maibacht-showcase .restaurant-entry-location{color:#d8d2bd}
+.maibacht-showcase .restaurant-entry-location svg{color:#e4c47f}

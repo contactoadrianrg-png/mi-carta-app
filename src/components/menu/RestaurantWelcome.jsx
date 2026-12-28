@@ -4,7 +4,7 @@ import { ArrowUpRight, CalendarDays, MapPin, MessageCircle, UtensilsCrossed } fr
 import { getTheme } from '../../lib/themes'
 import { accentOnWhite } from '../../lib/menuContrast'
 import { getDeliveryLinks } from '../../lib/deliveryLinks'
-import { isShowcase, publicSlug } from '../../lib/demoRoutes.js'
+import { isShowcase, publicSlug, MAIBACHT_ADDRESS, MAIBACHT_BANNER, MAIBACHT_MAPS_QUERY } from '../../lib/demoRoutes.js'
 import { RICH_CHICKEN_REVIEWS } from '../../lib/richChickenDemo'
 import { getReviews } from '../../lib/reviews'
 import { ReviewsQuote } from './RestaurantReviews'
@@ -44,8 +44,8 @@ export default function RestaurantWelcome({ restaurant }) {
   // Una sola familia de color: la identidad del restaurante manda en sus botones.
   const maibacht = whatsappSim && restaurant.theme === 'maibacht'
   const accent = maibacht ? '#876919' : theme.primary
-  const mapsQuery = whatsappSim ? encodeURIComponent([restaurant.name, restaurant.address].filter(Boolean).join(' ')) : 'Rich+Chicken+Vallecas+Madrid'
-  const coverImage = [restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
+  const mapsQuery = maibacht ? MAIBACHT_MAPS_QUERY : whatsappSim ? encodeURIComponent([restaurant.name, restaurant.address].filter(Boolean).join(' ')) : 'Rich+Chicken+Vallecas+Madrid'
+  const coverImage = maibacht && !failedImages.includes(MAIBACHT_BANNER) ? MAIBACHT_BANNER : [restaurant.welcome_image_url, restaurant.banner_url].find(url => url && !failedImages.includes(url))
   const reservation = reservationLink(restaurant.reservation_url)
   const deliveryLinks = getDeliveryLinks(restaurant)
   const status = openingStatus(restaurant)
@@ -70,6 +70,7 @@ export default function RestaurantWelcome({ restaurant }) {
             : <a href="https://wa.me/34674460692" target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MessageCircle size={22} /></span><strong>Pedir por WhatsApp</strong><ArrowUpRight size={20} /></a>}
           <a href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener noreferrer" className="restaurant-entry-action secondary"><span className="restaurant-entry-action-icon"><MapPin size={22} /></span><strong>Cómo llegar</strong><ArrowUpRight size={20} /></a>
         </nav>
+        {maibacht && <a className="restaurant-entry-location" href={`https://www.google.com/maps/search/?api=1&query=${MAIBACHT_MAPS_QUERY}`} target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden="true" /><span>{MAIBACHT_ADDRESS}</span></a>}
         {deliveryLinks.length > 0 && <section className="restaurant-entry-delivery" aria-labelledby="restaurant-entry-delivery-title">
           <h2 id="restaurant-entry-delivery-title">Pide a domicilio</h2>
           <nav className="restaurant-entry-platforms" aria-label="Plataformas de delivery">

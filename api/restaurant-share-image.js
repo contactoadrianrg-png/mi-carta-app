@@ -1,6 +1,7 @@
-import { lookupSlug, isShowcase } from '../src/lib/demoRoutes.js'
+import { readFile } from 'node:fs/promises'
+import { lookupSlug, isShowcase, MAIBACHT_BANNER } from '../src/lib/demoRoutes.js'
 import sharp from 'sharp'
-import { imageVersion, isPublicRestaurantImage, restaurantCover } from '../server/restaurant-share.js'
+import { imageVersion, isPublicRestaurantImage, restaurantCover, MAIBACHT_SHARE_VERSION } from '../server/restaurant-share.js'
 
 const MAX_BYTES = 8 * 1024 * 1024
 const WIDTH = 1200
@@ -39,10 +40,37 @@ export async function wideCoverJpeg(buffer) {
   return output
 }
 
+async function maibachtBanner(req) {
+  const file = MAIBACHT_BANNER.replace(/^\//, '')
+  for (const candidate of [new URL('../public/' + file, import.meta.url), new URL('../dist/' + file, import.meta.url)]) {
+    try { return await readFile(candidate) } catch { /* try next */ }
+  }
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim()
+  if (/^[a-z0-9.-]+(?::\d+)?$/i.test(host)) {
+    const response = await fetch('https://' + host + '/' + file, { signal: AbortSignal.timeout(8000) })
+    if (response.ok) return Buffer.from(await response.arrayBuffer())
+  }
+  throw new Error('Maibacht banner unavailable')
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).end()
   const slug = typeof req.query.slug === 'string' ? req.query.slug : ''
   if (!/^[a-z0-9][a-z0-9_-]{0,149}$/i.test(slug)) return res.status(400).end()
+  if (isShowcase({ slug: lookupSlug(slug) })) {
+    try {
+      const image = await wideCoverJpeg(await maibachtBanner(req))
+      const versioned = req.query.v === MAIBACHT_SHARE_VERSION
+      res.setHeader('Cache-Control', versioned ? 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400' : 'no-store')
+      res.setHeader('Content-Type', 'image/jpeg')
+      res.setHeader('Content-Length', String(image.length))
+      return res.status(200).end(req.method === 'HEAD' ? undefined : image)
+    } catch (error) {
+      console.warn('Maibacht share image:', error?.message || 'Unknown error')
+      res.setHeader('Cache-Control', 'no-store')
+      return res.status(503).end()
+    }
+  }
   const supabaseUrl = process.env.VITE_SUPABASE_URL?.trim()
   const key = process.env.VITE_SUPABASE_ANON_KEY?.replace(/[^\x20-\x7E]/g, '').trim()
   let cover = null

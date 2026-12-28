@@ -49,7 +49,7 @@ test('Maibacht demo shares the configured cover at 1200x630', async () => {
   const restaurant = { slug: 'demo-rich-chicken-mxzvokmj', name: 'Maibacht Kitchen', welcome_image_url: 'https://db.example/storage/v1/object/public/covers/mk.webp' }
   const card = shareImage({ restaurant, origin, supabaseUrl: 'https://db.example' })
   assert.equal(card.landscape, true)
-  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-maibacht-kitchen-mxzvokmj&v=[a-f0-9]{20}/)
+  assert.match(card.url, /api\/restaurant-share-image\?slug=demo-maibacht-kitchen-mxzvokmj&v=maibacht-sin-platos-v1/)
   const banner = await sharp({ create: { width: 1672, height: 941, channels: 3, background: '#1a0505' } }).png().toBuffer()
   const output = await wideCoverJpeg(banner)
   const meta = await sharp(output).metadata()
@@ -70,4 +70,15 @@ test('Open Graph declares 1200x630 with the current demo title and description',
   assert.match(html, /og:description" content="Carta, WhatsApp, ubicación y delivery en un solo enlace\."/)
   assert.match(html, /og:image:width" content="1200"/)
   assert.match(html, /og:image:height" content="630"/)
+})
+
+test('Maibacht usa banner sin platos y ubicación Domingo Párraga', async () => {
+  const { readFileSync, existsSync } = await import('node:fs')
+  const welcome = readFileSync(new URL('../src/components/menu/RestaurantWelcome.jsx', import.meta.url), 'utf8')
+  const routes = readFileSync(new URL('../src/lib/demoRoutes.js', import.meta.url), 'utf8')
+  assert.equal(existsSync(new URL('../public/maibacht-banner-sin-platos.svg', import.meta.url)), true)
+  assert.match(routes, /Calle de Domingo Párraga 84B, San Andrés, 28021 Madrid/)
+  assert.match(welcome, /MAIBACHT_BANNER/)
+  assert.match(welcome, /restaurant-entry-location/)
+  assert.match(welcome, /MAIBACHT_MAPS_QUERY/)
 })

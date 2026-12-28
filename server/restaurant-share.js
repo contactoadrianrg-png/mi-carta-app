@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 
-import { publicSlug } from '../src/lib/demoRoutes.js'
+import { publicSlug, isShowcase } from '../src/lib/demoRoutes.js'
+
+export const MAIBACHT_SHARE_VERSION = 'maibacht-sin-platos-v1'
 
 export function safeImage(value) {
   try {
@@ -27,6 +29,12 @@ export function imageVersion(url) {
 }
 
 export function shareImage({ restaurant, origin, supabaseUrl = process.env.VITE_SUPABASE_URL }) {
+  if (isShowcase(restaurant)) {
+    const url = new URL('/api/restaurant-share-image', origin)
+    url.searchParams.set('slug', publicSlug(restaurant.slug))
+    url.searchParams.set('v', MAIBACHT_SHARE_VERSION)
+    return { url: url.href, landscape: true }
+  }
   const cover = restaurantCover(restaurant)
   if (cover && restaurant?.slug && isPublicRestaurantImage(cover, supabaseUrl)) {
     const url = new URL('/api/restaurant-share-image', origin)

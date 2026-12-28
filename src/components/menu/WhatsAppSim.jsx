@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
+import { MAIBACHT_ADDRESS } from '../../lib/demoRoutes.js'
 import './WhatsAppSim.css'
 
 // Simulación Messa Plus: cómo respondería el WhatsApp del restaurante.
@@ -47,7 +48,7 @@ export default function WhatsAppSim({ restaurant, coverImage, onClose }) {
     await wait(350); await typing()
     if (!alive.current) return
     if (pick.endsWith('Ver carta')) bubble('Claro, esto es lo que más sale 🍽️<div class="wa-row"><span>Pollo crujiente</span><b>9,90 €</b></div><div class="wa-row"><span>Alitas picantes</span><b>7,50 €</b></div><div class="wa-row"><span>Hamburguesa de la casa</span><b>11,90 €</b></div><div class="wa-row"><span>Patatas</span><b>3,90 €</b></div><span class="wa-linkbtn">Ver carta completa</span> <span class="wa-small">precios de ejemplo</span>', 'bot')
-    else if (pick === '📍 Ubicación') bubble(`Estamos aquí 📍<br><b>${restaurant.name}</b> · zona centro <span class="wa-small">(ejemplo demo)</span><br><span class="wa-linkbtn">🧭 Cómo llegar</span>`, 'bot')
+    else if (pick === '📍 Ubicación') bubble(`Estamos aquí 📍<br><b>${restaurant.name}</b><br>${MAIBACHT_ADDRESS}<br><span class="wa-linkbtn">🧭 Cómo llegar</span>`, 'bot')
     else if (pick === '🛵 Delivery') bubble('Sí, pedimos a domicilio 🛵 Elige dónde:<div class="wa-deliv"><span class="wa-glovo">Glovo</span><span class="wa-uber">Uber Eats</span></div>', 'bot')
     else if (pick === '🕐 Horarios') bubble('Abrimos <b>24 horas</b> 🕐 <span class="wa-small">(ejemplo demo)</span><br>Ahora mismo estamos abiertos.', 'bot')
     else if (pick === '❓ Una duda') bubble('Sí 🌶️ Puedes pedirlo suave, picante o muy picante. Tú eliges al pedir.', 'bot')
